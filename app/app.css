@@ -1,0 +1,9 @@
+/* What a website does and an app should not: pull to refresh, zoom on a double tap, blue flashes, selected buttons. */
+html{overscroll-behavior:none}
+body{overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#note{overscroll-behavior:contain;-webkit-user-select:text;user-select:text}
+#rows{overscroll-behavior:contain}
+/* Room for the camera and the gesture bar of the phone. */
+body{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{box-sizing:content-box;border-top:env(safe-area-inset-top) solid var(--plate)}
+footer{border-bottom:env(safe-area-inset-bottom) solid var(--plate)}
