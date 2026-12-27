@@ -11,7 +11,7 @@ header label{color:var(--mute);display:flex;align-items:center;gap:8px}
 #depth{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
 #depth button{width:40px;height:38px;font-weight:800;color:var(--mute)}
 #depth [aria-pressed=true]{background:var(--go);color:var(--plate)}
-#home{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px}#home svg{width:20px;fill:none;stroke:var(--go);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#home:hover{border-color:var(--go)}
+#home{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px}#home svg,#again svg{width:20px;fill:none;stroke:var(--go);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#home:hover{border-color:var(--go)}
 #look{margin-left:auto;height:40px;padding:0 12px;border:2px solid var(--line);border-radius:10px;font-weight:600}
 main{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -82,9 +82,10 @@ i.w{font-style:normal;padding:1px 5px 0;border:1.5px solid var(--mute);border-ra
 @media(hover:hover){.slim #time:hover{width:250px;box-shadow:8px 0 24px rgba(0,0,0,.18)}.slim #time:hover .row span,.slim #time:hover #whole span{opacity:1}}
 footer{display:flex;align-items:center;gap:10px;padding:10px 14px}
 #next{background:var(--go);color:var(--plate);border-color:var(--go);min-width:96px}
+#slow{min-width:58px}#again{display:grid;place-items:center;padding:0 13px}
 #back:disabled{opacity:.4;cursor:default}
 #count{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
 @media(max-width:819px){header{gap:7px;padding:0 10px}header label span{display:none}#part{max-width:none;flex:1;font-size:14px;padding:0 0 0 5px}#home{width:36px}#home+label{flex:1}#depth button{width:26px}#look{padding:0;width:36px;font-size:0;display:grid;place-items:center}#look::before{content:"";width:18px;height:18px;border-radius:50%;background:linear-gradient(115deg,#8fcdb7 50%,#aaa3e0 50%)}
 #note h1{order:-2}.go{order:-1;margin:2px 0 8px}.go button{min-height:36px;font-size:15px}
-footer{flex-wrap:wrap;padding:8px 12px;gap:8px}#count{flex:1;text-align:center;order:1}#back{order:0}#auto{order:2}#next{order:3;min-width:84px}#count span{display:none}}
+footer{flex-wrap:wrap;padding:8px 12px;gap:8px}#count{flex:1;text-align:center;order:1}#back{order:0}#auto{order:2}#next{order:3;min-width:84px}#count span,#slow,#again{display:none}}
 body:not(.wide) .qr,body:not(.wide) .qback{min-height:40px}

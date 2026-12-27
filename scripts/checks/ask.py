@@ -8,9 +8,9 @@ with sync_playwright() as p:
     b,pg=start(p,W,H,th); two=[]; long=[]; seen=set()
     q=pg.evaluate("()=>[Object.keys(TOPIC.questions).filter(id=>!BY[id]),Object.entries(TOPIC.questions).filter(([,l])=>l.some(k=>!TOPIC.answers[k])||l.filter(k=>!TOPIC.answers[k].star).length>4||l.filter(k=>TOPIC.answers[k].star).length>1).map(([k])=>k),Object.keys(TOPIC.answers).filter(k=>!Object.values(TOPIC.questions).flat().includes(k)),Object.values(TOPIC.answers).filter(a=>a.show&&!DRAWINGS[a.show]).length]"); print("no such step, wrong list, never used, no drawing:",q)
     for id,ks in pg.evaluate("()=>Object.entries(TOPIC.questions)"):
-        for d in range(6,0,-1):
-            if id in pg.evaluate("d=>lessonTest.count('tf',d)",d): break
-        pg.evaluate("a=>lessonTest.set(...a)",["tf",d,id,1,look])
+        for d in range(pg.deep,0,-1):
+            if id in pg.evaluate("d=>lessonTest.count(TREE.id,d)",d): break
+        pg.evaluate("a=>lessonTest.set(...a)",[pg.root,d,id,1,look])
         r=pg.evaluate("()=>[[...document.querySelectorAll('.qr')].filter(e=>e.offsetHeight>36).map(e=>e.innerText),$('note').scrollHeight-$('note').clientHeight]")
         two+=[x for x in r[0]]
         if r[1]>2: long.append((id,r[1]))

@@ -7,3 +7,7 @@ body{overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-co
 body{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 header{box-sizing:content-box;border-top:env(safe-area-inset-top) solid var(--plate)}
 footer{border-bottom:env(safe-area-inset-bottom) solid var(--plate)}
+/* From one page to the next: the note stays in its place and changes, the rest fades. Only in the app, not from a folder. */
+@view-transition{navigation:auto}
+#note{view-transition-name:note}header{view-transition-name:head}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

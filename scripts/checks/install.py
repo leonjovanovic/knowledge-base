@@ -22,15 +22,15 @@ with sync_playwright() as p:
     cdp=ctx.new_cdp_session(pg); print('install errors',cdp.send('Page.getInstallabilityErrors')); m=cdp.send('Page.getAppManifest'); print('manifest errors',m.get('errors'))
     v1=pg.evaluate(ver); print('v1',v1,pg.evaluate(keys)); print('theme',pg.evaluate("document.querySelector('meta[name=theme-color]').content"),'fonts',pg.evaluate("[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)"))
     # offline
-    srv.shutdown(); srv.server_close(); pg2=ctx.new_page(); pg2.on('pageerror',lambda e:errs.append('off '+str(e))); pg2.goto(U); pg2.wait_for_timeout(1500); print('offline title',pg2.title(),pg2.evaluate("lessonTest.where()")); pg2.close()
+    srv.shutdown(); srv.server_close(); pg2=ctx.new_page(); pg2.on('pageerror',lambda e:errs.append('off '+str(e))); pg2.goto(U); pg2.wait_for_timeout(700); print('offline home',pg2.title()); pg2.click('#note .main'); pg2.wait_for_timeout(1500); print('offline lesson',pg2.title(),pg2.url[len(U):],pg2.evaluate("lessonTest.where()")); pg2.goto('about:blank'); pg2.goto(U+'transformer.html#att'); pg2.wait_for_timeout(900); print('offline at a step',pg2.evaluate("now().id")); pg2.goto(U+'gone.html'); pg2.wait_for_timeout(400); print('a page that is gone shows',pg2.title()); pg2.close()
     # new version after a push
     s=open(R+'/app/app.css').read(); open(R+'/app/app.css','w').write(s+'/* x */\n'); build(); open(R+'/app/app.css','w').write(s)
     srv=http.server.ThreadingHTTPServer(('localhost',8123),functools.partial(H,directory=W)); threading.Thread(target=srv.serve_forever,daemon=True).start()
     pg3=ctx.new_page(); n=[]; pg3.on('load',lambda *_:n.append(time.time())); t=time.time(); pg3.goto(U); print('opens with',pg3.evaluate(ver)); pg3.wait_for_timeout(3500); print('after 3.5 s',pg3.evaluate(ver),'loads',[round(x-t,2) for x in n],pg3.evaluate(keys)); pg3.close()
     # while in use: must not reload
-    pg4=ctx.new_page(); pg4.goto(U); pg4.wait_for_timeout(600); pg4.tap('#next'); s2=s+'/* y */\n'; open(R+'/app/app.css','w').write(s2); build(); open(R+'/app/app.css','w').write(s)
+    pg4=ctx.new_page(); pg4.goto(U+'transformer.html'); pg4.wait_for_timeout(600); pg4.tap('#next'); s2=s+'/* y */\n'; open(R+'/app/app.css','w').write(s2); build(); open(R+'/app/app.css','w').write(s)
     was=pg4.evaluate(ver); pg4.evaluate("navigator.serviceWorker.getRegistration().then(r=>r.update())"); pg4.wait_for_timeout(3000); print('in use: stays',was==pg4.evaluate(ver),pg4.evaluate("lessonTest.where()"))
-    pg4.close(); pg5=ctx.new_page(); pg5.goto(U); pg5.wait_for_timeout(800); print('next opening is new',pg5.evaluate(ver)!=was)
+    pg4.close(); pg5=ctx.new_page(); pg5.goto(U+'transformer.html'); pg5.wait_for_timeout(800); print('next opening is new',pg5.evaluate(ver)!=was)
     # back button and touch
     pg5.tap('#rows',position={'x':10,'y':200}); pg5.wait_for_timeout(500); print('names open',pg5.evaluate("document.body.classList.contains('names')")); pg5.keyboard.press('Escape'); pg5.wait_for_timeout(500); print('after back',pg5.evaluate("document.body.classList.contains('names')"))
     pg5.tap('#rows',position={'x':10,'y':200}); pg5.wait_for_timeout(400); pg5.touchscreen.tap(300,300); pg5.wait_for_timeout(400); print('tap outside closes',not pg5.evaluate("document.body.classList.contains('names')")); pg5.tap('#rows',position={'x':10,'y':200}); pg5.wait_for_timeout(400); print('opens again',pg5.evaluate("document.body.classList.contains('names')"))

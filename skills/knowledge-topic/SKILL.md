@@ -5,7 +5,7 @@ description: Turns what Leon learned into an animated lesson in his Knowledge ap
 
 # Knowledge topic
 
-Leon learns about machine learning by chatting with an AI. Months later the details are gone, and he doesn't want to read a long chat again. So every topic becomes an animated picture that he can open at any depth, and the whole idea is back in his head after about 2 minutes.
+Leon learns about machine learning by chatting with an AI. Months later the details are gone, and he doesn't want to read a long chat again. So every topic becomes a **booklet**: an animated picture that he can open at any depth, and the whole idea is back in his head after about 2 minutes. The home screen of the app is a map of all booklets.
 
 You are the one who draws it. That means you first understand the topic really well, then find the picture that shows how it works, and only then write code. A page with text in boxes is what he gets everywhere else, and what he doesn't want.
 
@@ -48,6 +48,7 @@ Answer the questions in "How to start a new topic" at the end of `docs/02-ideas.
 - the one example that the story follows, and why something visible happens to it,
 - the steps as a tree, 2 levels deep,
 - the hardest step, and how you would show it,
+- its place on the map: the area and the folder, one sentence about it, which booklets it comes from and why, and which parts it has in common with others. If a new area or folder would fit better, say so,
 - which ideas you take from the ideas book, and what is new,
 - which rule doesn't fit, and what you would do instead.
 
@@ -63,8 +64,8 @@ Answer the questions in "How to start a new topic" at the end of `docs/02-ideas.
 
 ### 4. Build it
 
-- Each topic gets its own folder, `app/js/<topic>`, next to `transformer`.
-- If this is the second topic: how it gets into the app is still open (see "Not decided yet" in the brief). Suggest something and let Leon decide, before you build.
+- Each topic gets its own folder with scripts, its own page and an entry in the list of booklets. The 4 steps are in the brief, under "The app". Do them early, because then the checks and the home screen work while you build.
+- A script can't use a name that `app/js/shared` already has. If the page stays empty, look at the errors for "has already been declared".
 - **Write the tree and all texts first.** Goal, In, Out, note, formula and questions of every step show you quickly if the story works. If you can't say in one sentence what the goal of a step is, it isn't a step.
 - Then draw part by part, and look at pictures all the time with `sheet.py`.
 - Put new code into `shared` only when a second topic really needs it, and then without any word from your topic. After a change in `shared`, run `topic.py`, and `same.py` to prove that the other topics still look the same.
@@ -72,7 +73,7 @@ Answer the questions in "How to start a new topic" at the end of `docs/02-ideas.
 
 ### 5. Check it
 
-- Run the checks from the brief. They run in your own workspace, on a copy of the folder.
+- Run the checks from the brief. They run in your own workspace, on a copy of the folder. They look at the Transformer unless you put `BOOKLET=<name>` in front. `home.py` checks the entry in the list of booklets.
 - Then look at every step yourself, in both looks and in both windows. The checks don't see "too much", "too empty" or "ugly".
 - Go through `docs/03-rules.md` line by line. Tell Leon what you broke on purpose, and what is still weak.
 
@@ -90,6 +91,7 @@ Leon learned more, often from a chat that started with an export.
 
 1. Compare the new knowledge with what is in the topic. The export (below) shows you quickly what is already there.
 2. Decide for every new thing where it belongs, and tell Leon in a short list:
+   - **another booklet:** it tells a different story, even when it is about the same thing. RoPE is not a deeper level of the Transformer, because the Transformer doesn't have it. Ask yourself: is it still true for the example that this booklet follows?
    - **deeper:** steps inside a step that he only saw from outside until now,
    - **wider:** a new step next to the others,
    - **a question:** good to know, but not a part of the data flow. Most small things belong here.

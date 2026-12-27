@@ -37,7 +37,8 @@ $('auto').onclick = () => {
 };
 $('more').onclick = openStep;
 $('less').onclick = closePart;
-$('home').onclick = goHome;
+$('again').onclick = byYourself(replay);
+$('slow').onclick = changeSpeed;
 $('look').onclick = () => {
   changeLook();
   paint();
@@ -48,8 +49,10 @@ const KEYS = {
   ArrowLeft: byYourself(() => { if (current) back(); }),
   ArrowUp: byYourself(() => setDepth(depth + 1)),
   ArrowDown: byYourself(() => setDepth(depth - 1)),
-  Home: goHome,
-  h: goHome,
+  Home: startAgain,
+  h: () => $('home').click(),
+  r: byYourself(replay),
+  s: changeSpeed,
 };
 addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.target.tagName === 'SELECT') return;

@@ -38,6 +38,7 @@ What we learned about drawing knowledge, sorted by problem. It started with the 
 | a formula | [25. The same letters as on the picture](#25-the-same-letters-as-on-the-picture) |
 | why it is done like this | [26. Two rows: with and without](#26-two-rows-with-and-without) |
 | how fast something grows, results, or partners | [27. Small drawings for a question](#27-small-drawings-for-a-question) |
+| many things in groups, where one comes from another | [28. A map with strips and lines](#28-a-map-with-strips-and-lines) |
 
 After the ideas: [what each direction and sign means](#what-each-direction-and-sign-means), [what to hide](#what-to-hide), [pitfalls](#pitfalls), and [how to start a new topic](#how-to-start-a-new-topic).
 
@@ -341,6 +342,20 @@ The picture of idea 3 shows it: "it" starts grey and gets more orange on every f
 - **Points and not bars** when the scale doesn't start at 0. With bars, 25.8 would look many times bigger than 24.9.
 - **Code:** `barChart`, `pointChart`, `squareTable`, `chipRow`, `bow`, `numberStrip`, `spreadLine` in `shared/charts.js`.
 
+# Many things that belong together
+
+## 28. A map with strips and lines
+
+![Ten invented booklets on the home screen, while you look at GPT](ideas/home-map.jpg)
+
+- **Idea:** a group is a box, a smaller group is a strip in it, and every thing is a stop in one strip. A line goes from left to right, from a thing to the one that comes out of it. It is a folder tree and a metro map in one.
+- **Why it works:** the strips keep the groups calm, and the lines may cross them. So a thing can stand in one group and still belong to another one.
+- **How close things are:** you look at one, and the others get paler with every step they are away. The note says for every connection why it is there.
+- **Hidden:** connections that are only "close" are dotted, and you see them only while you look at one of the two.
+- **What failed:** small pictures as covers, because nobody can tell from them what is inside. The same thing twice, in every group it belongs to. One big picture where everything has its place: easy to remember, but the groups were gone. A metro map with the lines as groups: all over the place. The names of the strips far away from them, so nobody knew what they were for.
+- **Could also fit:** the history of models, where every model comes from an older one. The parts of a big system with several teams.
+- **Code:** `js/home/map.js`. It finds the place of every stop by itself, and the lines only turn between two columns, because no name stands there.
+
 ---
 
 # What each direction and sign means
@@ -391,6 +406,8 @@ What we show depends on how deep you are. This is how much is on the screen at o
 | Zooming in, and you were lost | The camera moved and the rest was cut off | The thing opens, and the camera stays |
 | The phone version was "awful" | The Mac layout was squeezed | A small screen needs another layout, not a smaller one |
 | Half of the "Why?" texts were no reason | A box that has to be filled gets filled | No list where there is nothing to ask |
+| Lines that ended next to their stops, only in Leon's window | The lines and the stops were measured in two ways, and they agree only in some windows | One calculation gives the place of both, and a check measures them in 12 windows |
+| Small pictures as covers were "completely worthless" | They looked nice, but nobody could tell from them what a booklet is about | Names and sentences. A picture has to explain something |
 | Boxes with text in them | It is the easiest thing to draw | First understand how it works, then draw that |
 
 # How to start a new topic

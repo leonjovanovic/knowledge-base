@@ -42,6 +42,13 @@ function dressAgain() {
   paint();
 }
 
+/* The lesson goes on in the middle: everything is open already, and the camera is there. */
+function standAt() {
+  openAll(openAim());
+  TOPIC.place();
+  cam = cameraOf(now(), 0);
+}
+
 function startLesson(topic) {
   TOPIC = topic;
   start = TREE;
@@ -49,10 +56,14 @@ function startLesson(topic) {
   buildParts();
   buildTimeline();
   dress();
+  const place = recall();
   show = flatten(start);
+  if (place) current = find(place);
   writeControls();
+  writeSpeed();
   write();
   size();
+  if (place) standAt();
   new ResizeObserver(size).observe($('stage'));
   new MutationObserver(dressAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', dressAgain);

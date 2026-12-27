@@ -28,7 +28,7 @@ const fill = async (name, change) => {
   if (after === before) throw new Error(`${name}: nothing to fill in`);
   await writeFile(path, after);
 };
-await fill('index.html', text => text.replace('__VERSION__', version));
+for (const page of files.filter(file => file.endsWith('.html'))) await fill(page, text => text.replace('__VERSION__', version));
 await fill('sw.js', text => text.replace('__VERSION__', version).replace(`['__FILES__']`, JSON.stringify(offline)));
 
 console.log(`Version ${version}, ${offline.length} files for offline use`);

@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 SETUP="""()=>{const C=CanvasRenderingContext2D.prototype,real=C.fillText,line=C.strokeText;window.__log=null;window.__mute=false;
  C.fillText=function(s,x,y,...r){if(window.__log&&this===c&&this.globalAlpha>.2&&String(s).trim()){const m=this.measureText(s),f=+this.font.match(/([\\d.]+)px/)[1],w=m.width,l=this.textAlign==='center'?x-w/2:this.textAlign==='right'?x-w:x;window.__log.push([String(s),l,y-f*.36,w,f*.7,this.globalAlpha,f])}if(!window.__mute)return real.call(this,s,x,y,...r)};
  C.strokeText=function(...r){if(!window.__mute)return line.apply(this,r)}}"""
-LOOK="""([d,i,t,look])=>{lessonTest.set('tf',d,i,t,look);window.__log=[];noPointer=false;draw();const L=window.__log;window.__log=null;const full=c.getImageData(0,0,cv.width,cv.height).data;window.__mute=true;draw();window.__mute=false;
+LOOK="""([d,i,t,look])=>{lessonTest.set(TREE.id,d,i,t,look);window.__log=[];noPointer=false;draw();const L=window.__log;window.__log=null;const full=c.getImageData(0,0,cv.width,cv.height).data;window.__mute=true;draw();window.__mute=false;
  const D=dpr,img=c.getImageData(0,0,cv.width,cv.height).data,W=cv.width,H=cv.height,out=[],left=box.left,note=$('note'),nx=box.wide?note.offsetLeft:1e9;
  /* A text that something else covers doesn't count. */const shows=([,x,y,w,h])=>{let n=0,d=0;for(let py=Math.max(0,Math.round(y*D));py<Math.min(H,(y+h)*D);py++)for(let px=Math.max(0,Math.round(x*D));px<Math.min(W,(x+w)*D);px++){const q=(py*W+px)*4;n++;if(Math.abs(full[q]-img[q])+Math.abs(full[q+1]-img[q+1])+Math.abs(full[q+2]-img[q+2])>30)d++}return n&&d/n>.08};
  const T0=L.filter(shows).filter(([s,x,y,w,h])=>x+w>left&&x<nx-4&&y+h>0&&y<box.bottom&&x<box.right+30);
@@ -23,7 +23,7 @@ if __name__=="__main__":
         for w,h in sizes:
             b,pg=start(p,w,h); pg.evaluate(SETUP); seen=set(); tot=0
             for d in depths:
-                for i,id in enumerate(pg.evaluate("d=>lessonTest.count('tf',d)",d)):
+                for i,id in enumerate(pg.evaluate("d=>lessonTest.count(TREE.id,d)",d)):
                     for t in times:
                         s,k,out=pg.evaluate(LOOK,[d,i,t,look])
                         for kind,what,n,x,y in out:

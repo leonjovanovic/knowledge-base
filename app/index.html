@@ -2,54 +2,37 @@
 <html lang="en" data-version="__VERSION__">
 <head>
 <meta charset="utf-8">
-<title>Transformer</title>
-<meta name="description" content="What I learned about machine learning, as pictures. First topic: the Transformer.">
+<title>Knowledge</title>
+<meta name="description" content="What I learned about machine learning, as animated pictures.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="transformer.css">
 </head>
 <body>
-<script src="js/shared/page.js"></script>
+<header>
+<h1>Knowledge</h1>
+<label id="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="words" placeholder="Find, for example embedding" aria-label="Find" autocomplete="off"><button id="clear" aria-label="Clear" hidden>×</button></label>
+<span id="found" aria-live="polite"></span>
+<button id="look" aria-label="Change the look"></button>
+</header>
+<main id="stage">
+<div id="shelf"></div>
+<section id="note" aria-live="polite"></section>
+</main>
 <script src="js/shared/maths.js"></script>
 <script src="js/shared/looks.js"></script>
-<script src="js/shared/screen.js"></script>
-<script src="js/shared/blocks.js"></script>
-<script src="js/shared/draw.js"></script>
-<script src="js/shared/tree.js"></script>
-<script src="js/shared/labels.js"></script>
-<script src="js/shared/formula.js"></script>
-<script src="js/shared/note.js"></script>
-<script src="js/shared/charts.js"></script>
-<script src="js/shared/ask.js"></script>
-<script src="js/shared/timeline.js"></script>
-<script src="js/shared/whole.js"></script>
-<script src="js/shared/player.js"></script>
-<script src="js/shared/controls.js"></script>
-<script src="js/shared/lesson.js"></script>
-<script src="js/shared/testing.js"></script>
-<script src="js/transformer/data.js"></script>
-<script src="js/transformer/data-decoder.js"></script>
-<script src="js/transformer/data-weights.js"></script>
-<script src="js/transformer/world.js"></script>
-<script src="js/transformer/tree.js"></script>
-<script src="js/transformer/tree-decoder.js"></script>
-<script src="js/transformer/formulas.js"></script>
-<script src="js/transformer/parts.js"></script>
-<script src="js/transformer/attention.js"></script>
-<script src="js/transformer/decoder.js"></script>
-<script src="js/transformer/signs.js"></script>
-<script src="js/transformer/making.js"></script>
-<script src="js/transformer/about.js"></script>
-<script src="js/transformer/questions.js"></script>
-<script src="js/transformer/answers.js"></script>
-<script src="js/transformer/scene.js"></script>
-<script src="js/transformer/topic.js"></script>
+<script src="js/shared/memory.js"></script>
+<script src="js/home/booklets.js"></script>
+<script src="js/home/links.js"></script>
+<script src="js/home/map.js"></script>
+<script src="js/home/list.js"></script>
+<script src="js/home/note.js"></script>
+<script src="js/home/home.js"></script>
 <script src="js/shared/install.js"></script>
 </body>
 </html>

@@ -22,8 +22,9 @@ async function takeOver() {
 
 async function answer(request) {
   const cache = await caches.open(CACHE);
-  const saved = await cache.match(request.mode === 'navigate' ? 'index.html' : request, { ignoreSearch: true });
-  return saved || fetch(request);
+  const saved = await cache.match(request, { ignoreSearch: true });
+  /* Every booklet has its own page. An address without a page, like the start of the app, is the home screen. */
+  return saved || (request.mode === 'navigate' && await cache.match('index.html')) || fetch(request);
 }
 
 self.addEventListener('install', event => event.waitUntil(save()));

@@ -7,6 +7,7 @@ These rules hold for every topic. Leon chose them or said yes to them on a pictu
 ## The story
 
 - **Main job: bring it back fast.** Leon opens a topic he already learned and gets the mental picture back in about 2 minutes.
+- **Every booklet tells its own story.** It doesn't become a deeper level of another one: RoPE belongs into a booklet about newer models, and not into the Transformer. It can mention others ("GPT has only this tower").
 - **A topic is one tree of steps.** You choose a part and a depth. Depth 1 plays only the steps right below that part. Every extra depth replaces a step by the steps inside it, still in the same view.
 - The steps are always read from the tree, never written by hand for one depth.
 - It has to work for someone who knows nothing (low depth) and for Leon, who wants the full data flow (high depth).
@@ -77,11 +78,26 @@ These rules hold for every topic. Leon chose them or said yes to them on a pictu
 
 The shared code already does this. It matters when you change it.
 
+- **Replay** plays the same step again, and **speed** goes from 1× to 0.5× to 2×. They stand next to "Play all". The keys are R and S.
+- **A booklet goes on where you stopped,** also after you closed the app. "From the start" is on the home screen.
+
 - **The timeline** shows what came before, where you are and what comes next. It runs from bottom to top. The first step is at the bottom of the bar and the last one at the top, and the rows share the height.
 - Only the current part is unfolded. The line grows from this dot to the next one while a step plays. On a small screen only the dots stay, and the names open on tap.
 - Every level deeper has its own shade, closer to the colour of the slabs. The bands go from edge to edge, so no other colour shows between them.
 - "See the whole" steps back to the full picture, because a timeline shows order but not shape.
 - **Controls use the colours of the look:** green in Atlas, violet in Blocks, with white slabs on the colour of the look. One strong tone for "you are here" and the main button. The colour of a thing in the story (orange for "cat") is never used for controls.
+
+## The home screen
+
+- **No pictures of booklets.** Leon hated them: a small picture can't say what a booklet is about, but a name and one sentence can.
+- **Every booklet is there once.** When it belongs to two areas, it stands in one, and a line leads to the other.
+- An area is a heading, a folder is a strip under it. A click on the name of the area closes it. No arrow.
+- **A line means "comes from",** and it goes from left to right. A dotted line only shows while you look at a booklet: the two are close, but none comes first.
+- **Every connection has a sentence that says why.** "GPT is only the right tower, without the link to the left one" is worth more than a line.
+- **The farther away a booklet is from the one you look at, the paler it gets.**
+- Pointing shows a short note, a click keeps the full one. **Only a button opens a booklet,** never a click on the map.
+- The same part has the same name in every booklet. Then the dots next to it show the other booklets that have it.
+- The colours of the areas are for the home screen. In a lesson they mean nothing.
 
 ## Before Leon sees it
 

@@ -4,7 +4,7 @@ import io,re,sys,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent; APP=HERE.parents[1]/'app'
-html=(APP/'index.html').read_text()
+html=(APP/'transformer.html').read_text()
 html=re.sub(r'<link rel="stylesheet" href="transformer.css">\n','',html)
 html=re.sub(r'(<script src="js/transformer/[^\n]*\n)+',f'<script src="{(HERE/"topic"/"thermostat.js").as_uri()}"></script>\n',html).replace('<head>',f'<head><base href="{APP.as_uri()}/">').replace('<title>Transformer','<title>Thermostat')
 assert 'transformer/' not in html
@@ -28,11 +28,16 @@ with sync_playwright() as p:
         check('depth 1',walk(),['measure','compare','heat'])
         pg.click('#next'); idle(); check('starts again',st(),'measure')
         pg.click('#depth button:nth-child(2)'); idle(); check('depth 2',walk(),['measure','compare.minus','compare.switch','heat'])
-        pg.click('#home'); idle(); pg.click('#next'); idle(); pg.click('#more'); idle(); check('open',st(),'compare.minus'); pg.click('#less'); idle(); check('close',st(),'compare')
+        pg.keyboard.press('Home'); idle(); pg.click('#next'); idle(); pg.click('#more'); idle(); check('open',st(),'compare.minus'); pg.click('#less'); idle(); check('close',st(),'compare')
         pg.click('#more'); idle()
         if w>1060: pg.click('#whole'); idle(); keep(); check('see the whole',pg.inner_text('#whole'),'Go back in'); pg.click('#whole'); idle(); pg.click('#way .row[data-id="heat"]'); idle(); check('timeline',st(),'heat')
-        pg.click('#home'); idle(); pg.click('#qs .qr'); pg.wait_for_timeout(500); keep(); check('question',pg.evaluate('[asked,seeing()]'),[0,True]); pg.keyboard.press('Escape'); check('answer closed',pg.evaluate('asked'),-1)
+        pg.keyboard.press('Home'); idle(); pg.click('#qs .qr'); pg.wait_for_timeout(500); keep(); check('question',pg.evaluate('[asked,seeing()]'),[0,True]); pg.keyboard.press('Escape'); check('answer closed',pg.evaluate('asked'),-1)
         pg.keyboard.press('ArrowRight'); idle(); check('key',st(),'compare'); pg.click('#look'); pg.wait_for_timeout(300); keep(); check('look',pg.evaluate('look'),'blocks'); pg.click('#auto'); idle(); pg.wait_for_timeout(1500); check('play all stops at the end',[st(),pg.inner_text('#auto')],['heat','Play all'])
+        if w>=820: pg.keyboard.press('Home'); idle(); pg.click('#next'); idle(); pg.click('#again'); r=pg.evaluate('lessonTest.where()'); idle(); check('replay',[r[1],r[2]<1,r[3],st()],['compare',True,True,'compare']); pg.evaluate('lessonTest.speed(1);writeSpeed()'); check('speed',[pg.click('#slow') or pg.inner_text('#slow') for _ in range(3)],['0.5×','2×','1×']); pg.evaluate('lessonTest.speed(10)')
+        go=lambda end='':(pg.goto('about:blank'),pg.goto(page.as_uri()+end),pg.wait_for_timeout(300),pg.evaluate('lessonTest.speed(10)'),idle())
+        pg.keyboard.press('Home'); idle(); pg.click('#depth button:nth-child(2)'); idle(); pg.click('#next'); idle(); was=pg.evaluate('[now().id,depth,start.id]'); go(); check('goes on where I stopped',pg.evaluate('[now().id,depth,start.id]'),was)
+        go('#heat'); check('opens at a step',[st(),pg.evaluate('location.hash')],['heat','']); go('#start'); check('opens at the start',pg.evaluate('[now().id,depth]'),['measure',1])
+        pg.evaluate("localStorage.setItem(PLACES_KEY,JSON.stringify({[TREE.id]:{step:'gone',part:'gone',depth:9,byHand:[]}}))"); go(); check('an old place that is gone',st(),'measure')
         check('errors',errs,[]); pg.close()
     b.close()
 if len(sys.argv)>1:

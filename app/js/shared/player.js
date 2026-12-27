@@ -128,6 +128,7 @@ async function go(index) {
   played = 0;
   [shown, shownChoice, shownList] = [now(), choice, show];
   write();
+  remember();
 
   const step = now(), aim = openAim(), changesOpen = Object.keys(aim).some(id => Math.abs((wasOpen[id] || 0) - aim[id]) > .01);
   if (isNext && !changesOpen && !step.fades) ghostStrength = 0;
@@ -210,7 +211,7 @@ function closePart() {
   rebuild(up);
 }
 /* Back to the very beginning: the whole topic, depth 1, first step. The look stays, because that is a matter of taste. */
-function goHome() {
+function startAgain() {
   setAuto(false);
   unfold(false);
   start = TREE;
@@ -220,3 +221,15 @@ function goHome() {
 }
 const next = () => go(current === show.length - 1 ? 0 : current + 1);
 const back = () => go(current - 1);
+const replay = () => go(current);
+
+/* 1 is the normal speed. The button goes from one to the next. */
+const SPEEDS = [1, .5, 2];
+function changeSpeed() {
+  speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+  writeSpeed();
+}
+function writeSpeed() {
+  $('slow').textContent = `${speed}×`;
+  $('slow').setAttribute('aria-label', `Speed ${speed}`);
+}

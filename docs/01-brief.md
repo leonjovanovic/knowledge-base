@@ -14,7 +14,9 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 
 ## Start here in a new chat
 
-**Where we are.** The Transformer (encoder and decoder, depth 1 to 6, up to 58 steps) is an installable app, live and in use since 24 Dec. On the Mac Leon finds it good. On the phone it failed: see "The phone". Steps 1 to 4 in "Order of work" are done. The last one was the skill (27 Dec). **Next is step 5:** use it for "how LLMs are trained", in a fresh chat. Nothing of it is started. That chat is the test of the skill, so write down what was missing or unclear in it.
+**Where we are.** The Transformer (encoder and decoder, depth 1 to 6, up to 58 steps) is an installable app, live and in use since 24 Dec. On the Mac Leon finds it good. On the phone it failed: see "The phone". Steps 1 to 5 in "Order of work" are done. The last one was the home screen (27 Dec): a map of all booklets, for now with one stop. **Next is step 6:** use the skill for "how LLMs are trained", in a fresh chat. Nothing of it is started. That chat is the test of the skill, so write down what was missing or unclear in it.
+
+**A booklet** is a topic in the app. That is Leon's word, and it is on the screen too.
 
 **How to work with Leon**
 
@@ -28,8 +30,8 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 
 **Private files** are in `sources/`. Git ignores this folder, because the project is public. Never copy text from it into a file that goes to GitHub.
 
-- `sources/llm-training-chat.md`: Leon's chat about how LLMs are trained, for step 5. It starts with where it stopped and where he got stuck.
-- `sources/phone-screenshot.jpg`: how the app looks on his phone now, for step 6.
+- `sources/llm-training-chat.md`: Leon's chat about how LLMs are trained, for step 6. It starts with where it stopped and where he got stuck.
+- `sources/phone-screenshot.jpg`: how the app looks on his phone now, for step 7.
 
 ## Decisions
 
@@ -38,6 +40,10 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 - An update is a push. GitHub builds the app, and the app takes the new version when you open it, but never in the middle of a lesson.
 - Rejected: Expo like the other three apps, because wide diagrams need space and new visuals would need a new APK.
 - Two looks: Atlas and Blocks. Chalkboard is dropped.
+- **A booklet tells its own story.** Depth means how deep that story is told, and not that another topic begins. The same thing (an embedding, positions) can be in several booklets, each time told in its own way. It can look the same when it is the same.
+- **Booklets stay apart.** They don't link to each other in general. The exception is a "Look deeper" button in a question, when another booklet tells more, for example from the positions to RoPE. It has to lead back to the same place. Leon said yes to it in a draft. It isn't built yet, because there is only one booklet.
+- **The home screen is a map:** areas and folders as strips, booklets as stops, and lines for "comes from". Leon chose it from 5 drafts. How it works is in the rules.
+- **The app is a reminder first.** Leon isn't sure about a lesson that teaches from zero ("maybe it's better as just a reminder"). An idea to try in the next booklet: everything is pale at the start and fills up while it plays.
 - A skill adds topics, widens them and exports them. It is interactive, because every topic is a bit different.
 - A topic can export what Leon knows so far as text for an AI. He uses it to learn more, and then the skill widens a part or adds a deeper layer. There is no button for it in the app: `scripts/export.py` writes the text.
 - Order: Transformer, then how LLMs are trained, then we decide. Later candidates: reinforcement learning, agents and ML systems.
@@ -45,16 +51,16 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 
 ## Not decided yet
 
-- How topics connect to each other.
-- How a second topic gets into the app. Two topics can't be loaded into the same page, because all scripts share one space and both would have a `place()` or a `scene()`. So each topic needs its own page, or the page loads only the topic you chose. Careful: `app/sw.js` answers every page with `index.html`. This is part of step 5.
-- The checks only know the Transformer: most of them have its id `tf` written in them. The second topic has to change that.
+- What the map does when it gets full. With 29 invented booklets it still works, but it scrolls a little in Leon's window. Ideas: close the areas you don't use, or give a big area its own map.
+- How "Look deeper" looks exactly. There is a try in `drafts/08-home-map/source/lesson-extra.js`.
 
 ## The app
 
 - `app/` is the app itself: plain files, no packages. `app/js/shared/install.js` and `app/sw.js` keep it on the device and update it. `app/app.css` holds what makes it feel like an app.
+- **Every booklet has its own page:** `app/transformer.html`. The home screen is `app/index.html`. Two booklets can't be in one page, because all scripts share one space and both would have a `place()` or a `scene()`.
 - `scripts/build.mjs` copies it to `dist/` and fills in the version and the list of files. GitHub runs it after every push (`.github/workflows/pages.yml`).
 - `drafts/` and `sources/` stay on the Mac and don't go to GitHub.
-- The scripts share one global space and load in the order of `app/index.html`. No build step while working: open `app/index.html`.
+- The scripts of a page share one global space and load in the order of the page. No build step while working: open `app/index.html`. A booklet can't use a name that `shared` already has.
 - **`app/js/shared` works for every topic and never mentions the Transformer.** It is clean code. `app/js/transformer` is everything about the Transformer. Its code is still dense draft code: it works, and Leon said yes to the pictures, so it was only changed where the split needed it.
 - **A topic is a folder of plain scripts** that hands one object to `startLesson()`. What has to be in it stands at the top of `shared/lesson.js`, and what a step has stands at the top of `shared/tree.js`. The smallest example is `scripts/checks/topic/thermostat.js`.
 
@@ -67,8 +73,16 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 | `tree.js` | What a step has, and the order of the steps |
 | `labels.js`, `formula.js`, `note.js` | Names, sizes, In and Out. Formulas with sizes. The note and its line |
 | `ask.js`, `timeline.js`, `whole.js` | The questions, the timeline, and stepping back to see the whole |
-| `player.js`, `controls.js`, `lesson.js` | Moving from step to step, buttons and keys, the start |
+| `memory.js` | Where you stopped in every booklet, on this device. The home screen reads it for "Go on" |
+| `player.js`, `controls.js`, `lesson.js` | Moving from step to step, replay and speed, buttons and keys, the start |
 | `testing.js`, `install.js` | For the checks. Saves the app on the device and updates it |
+
+| Files in `app/js/home` | What they do |
+| --- | --- |
+| `booklets.js` | **The list of booklets, areas and folders.** The only file here that changes when a booklet is added. What an entry needs stands at the top |
+| `links.js` | Which booklets belong together, how close they are, and which ones have the same part |
+| `map.js`, `list.js` | The map with its lines. The list, for a narrow window |
+| `note.js`, `home.js` | The note at the right. Mouse, keys, Find, the start |
 
 | Files in `app/js/transformer` | What they do |
 | --- | --- |
@@ -80,10 +94,19 @@ We work in small steps: Claude shows a draft, Leon reacts, and we write down wha
 | `questions.js`, `answers.js` | The questions with their answers, and the drawings for them |
 | `scene.js`, `topic.js` | One whole picture, and what the topic hands over |
 
-The look of the page is in `app/style.css`. `app/transformer.css` has only the signs for Q, K and V and two special formulas.
+**A new booklet gets into the app like this:**
+
+1. Its scripts go into `app/js/<name>`.
+2. Copy `app/transformer.html` to `app/<name>.html`, and change the title, the description, its scripts and its own CSS file.
+3. Add it to `app/js/home/booklets.js`. The map finds its place by itself.
+4. Add two of its steps to `JUMPS` in `scripts/checks/same.py`.
+
+The look of a lesson is in `app/style.css`, and the look of the home screen in `app/home.css`. `app/transformer.css` has only the signs for Q, K and V and two special formulas.
 
 **Checks** are in `scripts/checks` (Python with Playwright and Pillow, run in Claude's workspace on a copy of the folder):
 
+- All of them look at the Transformer. For another booklet write its page in front: `BOOKLET=llm-training python3 walk.py a 123`.
+- `home.py` measures the map in 12 window sizes, with the real booklets and with 10 and 29 invented ones, and uses the home screen like a person. It also checks that every booklet in the list has its page, and that every part in the list is a step.
 - `sheet.py` makes pictures of chosen moments. Use it all the time and look at them.
 - `walk.py` clicks through every step in four sizes. `use.py` uses the app like a person.
 - `jumps.py` finds jumps between steps. `letters.py` looks for letters that are in a formula but not on the picture. `names.py` checks the names in the timeline. `touch.py` finds every text that runs over something, in several window sizes. `ask.py` opens every question and makes pictures of all drawings.
@@ -108,8 +131,9 @@ The look of the page is in `app/style.css`. `app/transformer.css` has only the s
 2. Polish the Mac version. (done, 27 Dec)
 3. Separate the shared part from the Transformer. (done, 27 Dec: 21,707 moments compared before and after, all the same)
 4. The skill `knowledge-topic`, and the rules in their own file. (done, 27 Dec)
-5. Use it for "how LLMs are trained" in a fresh chat, because that is the real test of the skill. Then fix what was missing.
-6. The phone test, with a limit. See "The phone". Leon decided on 27 Dec: ignore the phone until the Mac version is finished, and then turn the finished content into a new layout.
+5. The home screen for several booklets, "Go on", replay and speed. (done, 27 Dec)
+6. Use the skill for "how LLMs are trained" in a fresh chat, because that is its real test. Then fix what was missing.
+7. The phone test, with a limit. See "The phone". Leon decided on 27 Dec: ignore the phone until the Mac version is finished, and then turn the finished content into a new layout.
 
 ## The phone
 
@@ -119,6 +143,7 @@ The look of the page is in `app/style.css`. `app/transformer.css` has only the s
 - Ideas: the picture takes almost the whole screen and shows only the part you are in. The note is a title and one sentence, and you swipe up for the rest. Part, depth and look sit behind one button.
 - **The test has a limit:** drawings of two screens (no code), at most two rounds. If Leon still wouldn't use it, the phone is dropped.
 - It would help to have 2 or 3 screenshots from Leon of phone apps that show a lot but feel calm. Ask for them when the test starts.
+- The home screen is a simple list on the phone, so that it can be used. It is tried in Claude's browser only, not on a phone. Replay and speed are hidden there.
 - Rejected: a separate or native phone app. It would have the same layout problem.
 
 ## Drafts
@@ -136,6 +161,8 @@ The look of the page is in `app/style.css`. `app/transformer.css` has only the s
 | Same draft, third round | Weights are a grey grid with name and size. Every letter of a formula is on the picture. X and E split and go up through × to V, K and Q. One number is made for the key and the value too. The full 7 × 7 scores | "Looks nice." Went into the app. In the app on the phone: grainy, badly placed names, not usable |
 | `drafts/05-names-and-sizes` | Pictures only: today's version and three places for names, sizes and In/Out (A all left, B In/Out right, C next to the thing), in three moments | Chose A |
 | `drafts/06-questions` | Three ways to show more knowledge: A a list of questions under the text, B questions inside the text, C the picture changes. Two steps: the waves, and the decoder | A mix: the list from A in every step, and the picture from C only where a drawing explains it better. The texts make sense |
+| `drafts/07-home-screen` | Three home screens with small pictures as covers: 1 a shelf, 2 a metro map, 3 one big picture of how AI works | Hates the pictures: "completely worthless". Doesn't like 3. 1 is the closest, but too simple, and a booklet must not be there twice. Likes the idea of 2, but the lines were broken in his window. Wants folders, and to see how close things are. A click must not open a booklet |
+| `drafts/08-home-map` | No pictures. 1 Map: folders as strips with metro lines between the booklets, 2 Folders: lists side by side. A note at the right says why two booklets belong together | Chose the map. The names of the folders stood in odd places, so an area became a heading and a folder a strip. No arrows for closing. Dots instead of "also in 4". Then: "yes", build it |
 
 ## Transformer: what is covered
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 sys.path.insert(0,str(Path(__file__).resolve().parent/'checks'))
-from shot import start
+from shot import start,full_home
 
 OUT=Path(__file__).resolve().parents[1]/'docs'/'ideas'
 WINDOW=(1440,820)
@@ -58,10 +58,17 @@ def picture(pg,part,depth,step,time,keep):
     im=im.crop([int(v*s) for v in(box[0]+left*w,box[1]+top*h,box[0]+right*w,box[1]+bottom*h)])
     return im.resize((WIDE,round(im.height*WIDE/im.width)),Image.LANCZOS)
 
+def home_map(p):
+    """The home screen with 10 invented booklets, while you look at GPT."""
+    b=p.chromium.launch(args=['--allow-file-access-from-files']); pg=b.new_page(viewport=dict(width=1440,height=755),device_scale_factor=2)
+    pg.goto(full_home()+'#ten'); pg.wait_for_timeout(400); pg.click('.stop[data-id=gpt]'); pg.mouse.move(400,30); pg.wait_for_timeout(700)
+    im=Image.open(io.BytesIO(pg.screenshot())).convert('RGB').crop((0,108,2880,1510)); b.close(); return im.resize((WIDE,round(im.height*WIDE/im.width)),Image.LANCZOS)
+
 if __name__=='__main__':
-    names=sys.argv[1:] or PICTURES; OUT.mkdir(exist_ok=True)
+    names=sys.argv[1:] or [*PICTURES,'home-map']; OUT.mkdir(exist_ok=True)
     with sync_playwright() as p:
         for name in names:
+            if name=='home-map': home_map(p).save(OUT/f'{name}.jpg',quality=82,optimize=True); continue
             b,pg=start(p,*WINDOW,device_scale_factor=2)
             picture(pg,*PICTURES[name]).save(OUT/f'{name}.jpg',quality=82,optimize=True)
             if pg.errs: print(name,pg.errs)
