@@ -62,6 +62,6 @@ for(const[id,part]of[['an1','attention'],['an2','network'],['dn1','attention'],[
  FORMULA[id+'.add']=['Addition, number by number',`${Xs}${PL}${sz(part,'7 × 512')}`];FORMULA[id+'.norm']=['For each word alone',`${B_('γ','512')}${T_(fr('x − μ','σ'))}${PL}${B_('β','512')}`];
  FORMULA[id+'.mean']=['Subtraction',`${sz('x','512')} − ${sz('μ','1 number')}`];FORMULA[id+'.std']=['Division',fr('x − μ','σ')+' &nbsp;μ and σ: 1 number each'];FORMULA[id+'.gb']=['Multiplication, then an addition',`${B_('γ','512')}${T_(sz('x','512'))}${PL}${B_('β','512')}`]}
 for(const id in FORMULA)if(BY[id])[BY[id].op,BY[id].f]=FORMULA[id];
-/* The whole attention in one line. Its letters are only on the picture once you open the steps, so it stands behind "Why?". */
-const LINE=(inner)=>`<div class="line"><small class="op">Everything in one line, for one head</small>${Zs}${EQ}softmax( ${inner} )${T_(Vs)}</div>`;
-for(const id of['att','cross','mask']){BY[id].f='';BY[id].why+=LINE(id==='mask'?`${Ss}${PL}${sz('mask','7 × 7')}`:`${Qs}${T_(KTs)}${ROOT}`)}
+for(const id of['att','cross','mask'])BY[id].f='';
+/* The whole attention in one line. Its letters are only on the picture once you open the steps, so it is an answer in questions.js and not the formula of the step. */
+const LINE=(inner=>({att:inner(`${Qs}${T_(KTs)}${ROOT}`),mask:inner(`${Ss}${PL}${sz('mask','7 × 7')}`)}))(x=>`<span class="line">${Zs}${EQ}softmax( ${x} )${T_(Vs)}</span>`);

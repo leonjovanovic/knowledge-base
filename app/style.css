@@ -33,10 +33,16 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 #io .grid{height:20px;padding:0;border:1.5px solid var(--mute);border-radius:4px;background:var(--grid)}
 #io dd .sym{font-weight:800}
 .sz{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 1px}.sz b{font-weight:800}.sz small,.op{font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.2;white-space:nowrap}.sz small{margin-top:2px}
-.three{display:flex;justify-content:space-between;font-size:15.5px;white-space:nowrap;margin-bottom:4px}.line{margin-top:10px;font-size:17px}.op{display:block;font-size:14px;margin-bottom:4px;white-space:normal}
+.three{display:flex;justify-content:space-between;font-size:15.5px;white-space:nowrap;margin-bottom:4px}.line{display:block;margin:7px -6px 0 -31px;font-size:14.5px;font-weight:600;white-space:nowrap}.line .d{margin:0 .1em}.line .sz small{font-size:11px;letter-spacing:-.01em}.op{display:block;font-size:14px;margin-bottom:4px;white-space:normal}
 i.w{font-style:normal;padding:1px 5px 0;border:1.5px solid var(--mute);border-radius:4px;background:color-mix(in srgb,var(--ink) 13%,var(--plate));display:inline-block;line-height:1.25}
-details{margin-top:6px}summary{cursor:pointer;font-weight:800;min-height:32px;padding-top:5px}
-#because{color:var(--ink);padding-bottom:4px}
+/* The questions of a step. When one is open, the explanation folds away, so the answer has room and the note never gets long. */
+#qs:not(:empty){margin-top:10px;padding-top:4px;border-top:1.5px solid var(--line)}
+.qr{display:flex;align-items:center;gap:9px;width:100%;min-height:30px;padding:3px 2px;text-align:left;font-size:15.5px;font-weight:600;line-height:1.25;border-radius:7px}.qr:hover{color:var(--go)}
+.qr>span{flex:1;padding-top:2px}.qr>b{width:8px;height:8px;margin:0 6px 3px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}.qr.open>b{transform:rotate(225deg);margin-bottom:-4px}.qr.open{font-weight:800}
+.qi{flex:none;display:grid;place-items:center;width:20px;height:20px;border:1.8px solid var(--go);border-radius:50%;color:var(--go);font-style:normal;font-weight:800;font-size:13px;line-height:1;padding-top:1px}.qi.star{border:0;padding:0}.qi.star svg{width:20px;fill:#f0a92a}
+.qa{padding:0 4px 10px 31px;line-height:1.45}
+.asking #goal,.asking #io,.asking #say,.asking #formula,.asking .go{display:none!important}
+.asking #qs{margin-top:4px}.qback{font-size:15px;font-weight:700;color:var(--go);min-height:32px;padding:0 0 2px;text-align:left}
 .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .go button,footer .b{min-height:42px;padding:2px 14px 0;border:2px solid var(--line);border-radius:10px;font-weight:700}
 #more{border-color:var(--ink)}
@@ -45,7 +51,6 @@ i.k{background:var(--ink);color:var(--plate)}i.v{background:#f0862a;border-color
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;margin:0 3px;font-size:.86em}.fr>span:first-child{border-bottom:2px solid var(--ink);padding:0 4px 1px}
 .rt{border-top:2px solid var(--ink);padding:0 2px}sub,sup{font-size:.68em;line-height:0}
 #note{display:flex;flex-direction:column}#note>*{flex:none}#note h1{order:-2}#note .go{order:-1;margin:2px 0 8px}#note .go button{min-height:34px;font-size:15px}
-#deep{margin:8px 0 0;padding-left:12px;border-left:2px solid var(--line)}
 .wide #note{left:auto;right:16px;bottom:auto;width:340px;height:auto;max-height:calc(100% - 24px);border-radius:14px;padding:13px 16px 12px;border:2px solid var(--ink)}
 #title::before{content:"";display:none;width:9px;height:9px;margin:0 10px 1px 4px;border-radius:50%;background:var(--go);box-shadow:0 0 0 3px var(--plate),0 0 0 5px var(--go);vertical-align:middle}body:not(.wide) #title::before{display:inline-block}
 #path{display:none;font-size:14px;font-weight:600;color:var(--mute);line-height:1.25;order:-3}.slim #path:not(:empty){display:block;margin-bottom:3px}
@@ -84,3 +89,4 @@ footer{display:flex;align-items:center;gap:10px;padding:10px 14px}
 @media(max-width:819px){header{gap:7px;padding:0 10px}header label span{display:none}#part{max-width:none;flex:1;font-size:14px;padding:0 0 0 5px}#home{width:36px}#home+label{flex:1}#depth button{width:26px}#look{padding:0;width:36px;font-size:0;display:grid;place-items:center}#look::before{content:"";width:18px;height:18px;border-radius:50%;background:linear-gradient(115deg,#8fcdb7 50%,#aaa3e0 50%)}
 #note h1{order:-2}.go{order:-1;margin:2px 0 8px}.go button{min-height:36px;font-size:15px}
 footer{flex-wrap:wrap;padding:8px 12px;gap:8px}#count{flex:1;text-align:center;order:1}#back{order:0}#auto{order:2}#next{order:3;min-width:84px}#count span{display:none}}
+body:not(.wide) .qr,body:not(.wide) .qback{min-height:40px}

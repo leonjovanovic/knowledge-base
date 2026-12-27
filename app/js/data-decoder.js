@@ -34,5 +34,5 @@ const REST=1500, ALL=NEXT.reduce((s,n)=>s+Math.exp(n.score),REST);
 NEXT.forEach(n=>n.share=Math.exp(n.score)/ALL);
 
 /* Beam search with 2 sentences. Every step multiplies the probability. [word, chance, x, meaning, stays] */
-const BEAM=[[['jer',.6,-120,3,1],['zato',.35,190,3,1],['pošto',.04,385,3,0]],[['je',.95,-120,5,1,0],['bila',.03,-290,5,0,0],['što',.98,190,3,1,1]],[['bila',.9,-120,5,1,0],['umorna',.07,-290,6,0,0],['je',.97,190,5,1,2]],[['umorna',.71,-120,6,1,0],['pospana',.12,-290,6,0,0],['bila',.9,190,5,1,2]]];
+const BEAM=[[['jer',.6,-120,3,1],['zato',.35,190,3,1],['pošto',.04,385,3,0]],[['je',.95,-120,5,1,0],['bila',.03,-262,5,0,0],['što',.98,190,3,1,1]],[['bila',.9,-120,5,1,0],['umorna',.07,-262,6,0,0],['je',.97,190,5,1,2]],[['umorna',.71,-120,6,1,0],['pospana',.12,-262,6,0,0],['bila',.9,190,5,1,2]]];
 BEAM.forEach((level,l)=>level.forEach(n=>{n.p=l?BEAM[l-1][n[5]].p*n[1]:n[1]}));

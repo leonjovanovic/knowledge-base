@@ -1,9 +1,35 @@
-# Brief: what Leon wants (updated 24 Dec 2026)
+# Brief: what Leon wants (updated 27 Dec 2026)
 
 A personal place to keep the ML knowledge Leon has learned. Storage only: no quiz, no streak.
 We work in small steps: Claude shows a draft, Leon reacts, and this file keeps what we learned.
 
 **Don't overfit on Leon's words.** He thinks out loud and wants a second opinion. For every idea he brings, give one sentence with what Claude would do and why, also when it is something different.
+
+## Start here in a new chat
+
+**Where we are.** The Transformer (encoder and decoder, depth 1 to 6, up to 58 steps) is an installable app, live and in use since 24 Dec. On the Mac Leon finds it good, but it needs polish. On the phone it failed: see "The phone". We are at step 2 in "Order of work". On 27 Dec all steps got draft A (names, sizes, In and Out) and the questions. Leon wanted to test only at the end, so next comes his verdict on the whole Mac version.
+
+**How to work with Leon**
+
+- **Think first, build later.** When he brings a problem, first say what you understood and what you would do, in a few short lines. Build after his yes. He called the first chat "too rash".
+- For every point he makes: one sentence with what you would do and why. Disagree when you see it differently.
+- Short, plain English. One idea at a time. He often dictates, so read for what he means. When he sends a screenshot, it is about that picture, but check where else the same problem exists.
+- For anything visual: 2 or 3 drafts as pictures at the real size, then he chooses. Few questions at a time.
+- During long work, send a short message now and then with the % done and one sentence.
+- He commits and pushes himself. Never ask for a token or a password.
+- Don't promise that something works on a device that nobody tried.
+
+**Private files** are in `sources/`. Git ignores this folder, because the project is public. Never copy text from it into a file that goes to GitHub.
+
+- `sources/llm-training-chat.md`: Leon's chat about how LLMs are trained, for step 5. It starts with where it stopped and where he got stuck.
+- `sources/phone-screenshot.jpg`: how the app looks on his phone now, for step 6.
+
+**What went wrong in the first chat**
+
+- The whole decoder was built before its hardest step was clear. Draw the hardest step first.
+- Claude looked at the pictures only in a window of 1440 × 820. Leon's window is lower (about 1440 × 755), and there the texts ran into the drawings. So always look at both.
+- The checks only find errors, cut text and things outside the screen. They don't see "too much", "too empty" or "ugly". Claude looked at the phone screens and called them fine, and Leon saw at once that they weren't. So look at every picture as a person: what do I see first, what is too much, what is empty, what touches an edge? Say what is weak, before Leon has to.
+- Taste is where Claude is weak. Clear rules that hold for every step are where it is strong. So: agree on a rule with Leon on one or two pictures, then use it everywhere.
 
 ## The idea
 
@@ -37,8 +63,35 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 - With enough space, a line goes from the note to the thing it explains. On a small screen the line would run over the picture, so the same dot stands on the picture and next to the title.
 - **Every part says three things first: its goal, what goes in, and what comes out.** Goal is one sentence. In and Out have the same two signs in the note and on the picture. How it works comes after that. This holds for parts and for their steps, on every level.
 - When one thing is used for two jobs (the encoder's vector becomes a key and a value), show the two ways one after the other, with the matrices visible.
-- One sentence per step is too little. Each step has a note that points at the thing it explains: 2 to 4 simple sentences, the formula, what flows (for example 7 × 512) and how many weights. The reason behind it opens on tap, and inside it there can be an "Even deeper" layer. Only add that where there really is something more to say.
+- One sentence per step is too little. Each step has a note that points at the thing it explains: 2 to 4 simple sentences, the formula, what flows (for example 7 × 512) and how many weights. What else there is to know stands under it as questions (see below).
 - Complex things are welcome, as long as the data flow and the picture carry them. Don't oversimplify.
+
+## Names, sizes, In and Out (draft A, chosen 27 Dec)
+
+- **One column at the left of every block** holds the names. No data is drawn there, only the lines that come from the encoder pass at the bottom.
+- **One label for each row:** the sign (In or Out), the name, and below it the letter with its size. Nothing is said twice. The sign stands in the middle of the row, level with the things at the right.
+- **A pale band** goes from the label to its things, only for the rows that go in and out. It holds everything that belongs to the row, also the numbers above the bars.
+- **A text never runs over something else.** It needs one calm colour behind it. When there is no room, it gets a bit smaller or shorter.
+- **Weights keep their name and size next to their grid,** because W^V, W^K and W^Q stand side by side.
+- **3 text sizes on the screen:** 18 for a block, 14 for a row, 12 for a size. They follow the size of the window, like the picture does, but not the zoom. So what fits in one window fits in all of them.
+- **Data stops inside a block,** never between two. Finished rows stay, but pale, so a block is never empty.
+- **The camera stays, and the thing opens in its place.** To show one word, the grid of the weights grows and the other ways fade. Before, the camera zoomed in and the rest was cut off.
+- **The line from the note runs level and ends on a thing.** It follows that thing, and the note doesn't move while a step plays.
+- A closed block says under its name what goes in or comes out.
+- **Only one place for each sign.** In stands at the row the step reads from, Out at the row it makes. When a new step starts, the line from the note ends at In first and then at Out.
+- **No hard cuts.** When a part opens or closes, the old picture fades out before the camera moves.
+
+## Questions instead of "Why?" (chosen 27 Dec: a mix of draft A and C)
+
+- **The problem:** "Why?" and "Even deeper" were answers without a question. Only 6 of 49 texts said what they answered, and about half were no reason at all. The cause: a fixed box in every step, filled with anything interesting.
+- **The title is the question itself.** You see the list of questions under the explanation, and click one to read it.
+- **Every answer stands alone.** The first sentence makes sense without the question, and one answer explains one thing.
+- **At most 4 questions and 1 note for each step.** A star marks a note: something good to know that is not a question.
+- **No list just to have one.** A step without anything worth asking has no questions.
+- **The picture answers when a drawing explains it better.** Then a block with the drawing opens in front of the pale picture. It has 1 or 2 rows, and 2 rows are a comparison. Otherwise the picture stays as it is.
+- **Opening a question folds the explanation away,** so the note never gets long. Escape or "Back to the explanation" brings it back.
+- When a part is open, you don't see its own questions any more. So the step inside where they fit best has them too.
+- Numbers from the paper are drawn as points and not as bars, because the scale doesn't start at 0.
 
 ## Picture language
 
@@ -59,10 +112,10 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 
 ## Decisions
 
-- It is one web app that you install from Chrome, on the phone and on the computer: own icon, own window, works offline. Chrome on both, so there is only one browser to get right.
+- It is one web app that you install from Chrome: own icon, own window, works offline. Always Chrome, so there is only one browser to get right.
 - It lives on GitHub Pages: https://leonjovanovic.github.io/knowledge-base/. The project is public, because the free plan needs that. No private data in it.
 - An update is a push. GitHub builds the app, and the app takes the new version when you open it, but never in the middle of a lesson.
-- Rejected: Expo like the other three apps, because wide diagrams need space and new visuals would need a new APK. If the phone still feels clunky, the same pages go inside an Android app.
+- Rejected: Expo like the other three apps, because wide diagrams need space and new visuals would need a new APK.
 - Two looks: Atlas and Blocks. Chalkboard is dropped.
 - A skill adds topics. It is interactive, because every topic is a bit different.
 - A topic can export what Leon knows so far as text for an AI. He uses it to learn more, and then the skill widens a part or adds a deeper layer.
@@ -78,14 +131,72 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 
 - `app/` is the app itself: plain files, no packages. `app/js/install.js` and `app/sw.js` keep it on the device and update it. `app/app.css` holds what makes it feel like an app.
 - `scripts/build.mjs` copies it to `dist/` and fills in the version and the list of files. GitHub runs it after every push (`.github/workflows/pages.yml`).
-- `drafts/` stays on the Mac and doesn't go to GitHub.
+- `drafts/` and `sources/` stay on the Mac and don't go to GitHub.
+- The scripts in `app/js` share one global space and load in the order of `app/index.html`. No build step while working: open `app/index.html`.
+
+| Files in `app/js` | What they do |
+| --- | --- |
+| `base.js` | Helpers, the two looks with their colours, drawing tools |
+| `data*.js` | The example sentence and its numbers |
+| `world.js` | Where everything stands, how high a part is when open, the cameras |
+| `tree.js`, `tree-decoder.js` | The tree of steps: name, text, formula, what the camera sees, what moves |
+| `about.js`, `formulas.js` | Goal, In, Out, letters and formulas with sizes |
+| `parts.js`, `attention.js`, `decoder.js`, `weights.js` | Draw the parts |
+| `making.js` | Query, key and value in all three attentions, with the weights that open in their place |
+| `labels.js` | Names, sizes, and In and Out in the column at the left. `SIGNS` says which rows of a step carry them |
+| `questions.js` | The questions and answers, and which step has which. Only text |
+| `answers.js`, `ask.js` | The drawings that answer a question, and how questions open and close |
+| `map.js` | Stepping back to see the whole |
+| `timeline.js`, `app.js` | The timeline, the note, the buttons, moving from step to step |
+| `install.js` | Saves the app on the device and updates it |
+
+**Checks** are in `scripts/checks` (Python with Playwright and Pillow, run in Claude's workspace on a copy of the folder):
+
+- `sheet.py` makes pictures of chosen moments. Use it all the time and look at them.
+- `walk.py` clicks through every step in four sizes. `use.py` uses the app like a person.
+- `jumps.py` finds jumps between steps. `letters.py` looks for letters that are in a formula but not on the picture. `names.py` checks the names in the timeline. `touch.py` finds every text that runs over something, in several window sizes. `ask.py` opens every question and makes pictures of all drawings.
+- `install.py` tests installing, offline use and updates.
+
+**Good to know**
+
+- Claude's tools can't write into `.github/`. Put the file somewhere else and Leon moves it.
+- Git inside this folder needs his permission to delete lock files, so give him the commands instead.
+- After a push: Actions → "Update the app" has to be green, then the app updates when it opens.
 
 ## Order of work
 
-1. The Transformer in the app, tested by Leon on the phone. (now)
-2. Separate the shared part (timeline, notes, zoom, weights) from the Transformer. Today only about a fifth of the code is shared.
-3. Write the skill from that and from the rules in this file.
-4. Use it for "how LLMs are trained", then fix what was missing.
+1. The Transformer in the app. (done, 24 Dec)
+2. **Polish the Mac version** (now): the list below. First a draft of the new places for names and sizes on two steps, then everywhere. (draft A and the questions are in all steps since 27 Dec, now Leon tests it)
+3. Separate the shared part (timeline, notes, zoom, weights) from the Transformer. Today only about a fifth of the code is shared.
+4. Write the skill from that and from the rules in this file. The `recipes` folder has an example of how Leon's skills look: `skills/recipe-skill/SKILL.md`.
+5. Use it for "how LLMs are trained" in a fresh chat, because that is the real test of the skill. Then fix what was missing.
+6. The phone test, with a limit. See "The phone". Leon decided on 27 Dec: ignore the phone until the Mac version is finished, and then turn the finished content into a new layout.
+
+## To polish on the Mac
+
+Leon said on 25 Dec, mostly about the phone: the picture looks grainy, the font looks a bit weird, names are too close to the edges or over them. "7 ids" and In/Out are placed weirdly on the Mac too. Claude's pictures of the Mac version show the same:
+
+- Sizes like "7 ids" and "7 × 512" hang in the gap between two blocks, so it isn't clear what they belong to.
+- The In and Out signs sit on the edge of a block and can cover a tile ("Out" covers "tired" in the tokenizer).
+- Names touch the content (the name "Embedding" touches its grey strip).
+- Tiles stand half in the gap between two blocks (the vectors between Embedding and Position).
+- Names inside the picture have many different sizes, and some are tiny (the name of table T).
+- Some blocks are very big and nearly empty (Tokenizer, Embedding). Sometimes the line from the note ends in an empty place.
+- **Chosen: draft A.** The rules are in "Names, sizes, In and Out".
+- **Done in all steps (27 Dec):** everything above, the level line from the note, the questions, and the soft change between two parts.
+- **For Leon to check on his Mac:** is it sharp and smooth, are the notes too long in his window, and do the drawings help?
+- Known: in a window lower than about 800 px, the longest notes scroll a little. In a narrow window (about 1100 px) the sign takes the place of a row's name.
+- Why it looks grainy: `size()` in `app/js/app.js` draws at 2 times the sharpness at most (`Math.min(2, devicePixelRatio)`). A phone needs almost 3 times, so the picture gets stretched. On a Mac with zoom above 100% the same can happen. Since 27 Dec it goes up to 3.
+
+## The phone
+
+- **Verdict (25 Dec, Galaxy S21+, 384 × 854):** "awful". The Mac layout was squeezed into the phone. The picture gets about 40% of the height, blocks are mostly empty, and names are tiny and blurry.
+- **Decision: the full lesson stays on the Mac.** The phone only has to bring the picture back fast: about depth 3 (20 steps), one tower at a time, no matrix products.
+- What fits a phone: one tower, because it is tall and narrow, and 7 words next to each other. What doesn't: two towers, V, K and Q side by side, a long text under the picture.
+- Ideas: the picture takes almost the whole screen and shows only the part you are in. The note is a title and one sentence, and you swipe up for the rest. Part, depth and look sit behind one button.
+- **The test has a limit:** drawings of two screens (no code), at most two rounds. If Leon still wouldn't use it, the phone is dropped.
+- It would help to have 2 or 3 screenshots from Leon of phone apps that show a lot but feel calm. Ask for them when the test starts.
+- Rejected: a separate or native phone app. It would have the same layout problem.
 
 ## How a new topic goes
 
@@ -109,13 +220,15 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 | Same draft, timeline redone | Colours of the look, always fills the bar, the other maps are gone | Colours are good. Inner groups showed bits of other greens and had the same shade as outer ones. The line from the note runs over the picture on a small screen |
 | `drafts/04-transformer` | Encoder and decoder side by side, 2 to 54 steps, one timeline for both. Every level has its own shade. On a small screen a dot replaces the line | The way from encoder to decoder is unclear: where does the key come from? Wants goal, input and output for every part, and a home button |
 | Same draft, second round | Goal, In and Out in every note and on the picture. The encoder's vector becomes a key and a value in slow steps. Home button | Grey bars were unclear: weights or results? No sizes. Letters in the text (E) were not on the picture. Data went up and down from the middle |
-| Same draft, third round | Weights are a grey grid with name and size. Every letter of a formula is on the picture. X and E split and go up through × to V, K and Q. One number is made for the key and the value too. The full 7 × 7 scores | "Looks nice." Goes into the app |
+| Same draft, third round | Weights are a grey grid with name and size. Every letter of a formula is on the picture. X and E split and go up through × to V, K and Q. One number is made for the key and the value too. The full 7 × 7 scores | "Looks nice." Went into the app. In the app on the phone: grainy, badly placed names, not usable |
+| `drafts/05-names-and-sizes` | Pictures only: today's version and three places for names, sizes and In/Out (A all left, B In/Out right, C next to the thing), in three moments | Chose A |
+| `drafts/06-questions` | Three ways to show more knowledge: A a list of questions under the text, B questions inside the text, C the picture changes. Two steps: the waves, and the decoder | A mix: the list from A in every step, and the picture from C only where a drawing explains it better. The texts make sense |
 
 ## Transformer: what is covered
 
 Checked against the paper "Attention Is All You Need" (arXiv 1706.03762).
 
 - **Encoder, done in draft 3:** tokenizer, embedding, scaling by √512, positions, dropout, 8 heads (query, key, value, scores, softmax, mixing the values, joining matrix), residual, layer normalisation, feed-forward, floors 2 to 6, output to the decoder.
-- **Decoder, done in draft 4:** start token and shifted input, the shared embedding table, positions, masked attention (with the mask as a table), attention to the encoder, three times add and normalise, feed-forward, floors 2 to 6, scores for all 37,000 tokens, softmax, greedy choice, beam search, writing the word and starting again until [end]. In the deeper notes: teacher forcing, sampling and temperature, length penalty, KV cache, BERT and GPT.
+- **Decoder, done in draft 4:** start token and shifted input, the shared embedding table, positions, masked attention (with the mask as a table), attention to the encoder, three times add and normalise, feed-forward, floors 2 to 6, scores for all 37,000 tokens, softmax, greedy choice, beam search, writing the word and starting again until [end]. In the questions: teacher forcing, sampling and temperature, length penalty, KV cache, BERT and GPT.
 - Example: “The cat slept because it was tired” → “Mačka je spavala jer je bila umorna”. The ending of “umorna” shows why the decoder has to remember “Mačka”.
 - **Left for the training topic:** loss, label smoothing, learning rate schedule.

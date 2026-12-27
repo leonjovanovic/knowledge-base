@@ -5,7 +5,7 @@ const trail=n=>chain(n).slice(1).filter((x,i,a)=>!x.flat||i===a.length-1);
 
 /* Where the data is in the closed tower: the slab, and the height inside it. */
 const INSIDE={att:.28,an1:.56,ffn:.77,an2:.92,mask:.2,dn1:.38,cross:.49,dn2:.67,dffn:.82,dn3:.95};
-function spot(n,st){if(n.depth===1)return null;if(st.climb){const s=stops(),at=mix(...st.climb),f=Math.min(5,Math.floor(at));return{id:T.floors[f],y:mix(s[f],s[f+1],at-f)}}const ids=chain(n).map(x=>x.id),F=T.floors[0];if(ids.includes(F)){const r=Object.keys(INSIDE).find(k=>ids.includes(k));return{id:F,y:part(F,INSIDE[r]||.5)}}const id=BY[ids[2]].flat?F:ids[2]==='loop'?'pick':ids[2];return{id,y:mid(id)}}
+function spot(n,st){if(n.depth===1)return null;if(st.climb){const at=mix(...st.climb),f=Math.min(5,Math.floor(at));return{id:T.floors[f],y:mid(T.floors[f])}}const ids=chain(n).map(x=>x.id),F=T.floors[0];if(ids.includes(F)){const r=Object.keys(INSIDE).find(k=>ids.includes(k));return{id:F,y:part(F,INSIDE[r]||.5)}}const id=BY[ids[2]].flat?F:ids[2]==='loop'?'pick':ids[2];return{id,y:mid(id)}}
 
 /* The picture steps back, shows where you are, and goes in again. */
 async function stepBack(out=!goingOut){setAuto(false);ghostA=0;goingOut=out;here();const aim=targets(),a0=away,n=now(),left=1-t,t0=t;if(!await move(1000,p=>{away=mix(a0,+out,glide(p));for(const id in aim)O[id]=aim[id]*(1-away)}))return;if(!out&&t<1)move(n.ms*left,p=>{t=t0+left*p})}
