@@ -60,4 +60,6 @@ if __name__=='__main__':
     b=look(new,quick)
     pics=[k for k in b if a.get(k,[None])[0]!=b[k][0]]; texts=[k for k in b if a.get(k,[0,None])[1]!=b[k][1]]; gone=[k for k in a if k not in b] if not old.endswith('.json') or not quick else []
     print(f'{len(b)} moments: {len(pics)} pictures and {len(texts)} texts are different, {len(gone)} are missing')
-    for k in(pics[:12]+texts[:6]+gone[:6]): print('  ',k)
+    steps=list(dict.fromkeys(k.split()[-2] for k in pics if not k.startswith('film')))
+    if steps: print('steps with another picture:',', '.join(steps))
+    for k in(pics[:8]+texts[:4]+gone[:4]): print('  ',k)

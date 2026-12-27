@@ -4,7 +4,7 @@ What we learned about drawing knowledge, sorted by problem. It started with the 
 
 - **Before you draw something new:** look for your problem in the table. If an idea is close, start from it and change it.
 - **After a topic:** add what was new, and fix what turned out to be wrong. How to do that is at the end.
-- **The rules** that always hold are in `01-brief.md`. Here are the ideas, the reasons, and what failed before.
+- **The rules** that always hold are in `03-rules.md`. Here are the ideas, the reasons, and what failed before.
 - "Could also fit" is a guess that nobody has tried yet.
 
 ## Find your problem
