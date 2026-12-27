@@ -14,18 +14,26 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs on purpose. In one job, the second step often starts before GitHub can see the uploaded app, and then it fails:
+# https://github.com/actions/deploy-pages/issues/451
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - run: node scripts/build.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  update:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
