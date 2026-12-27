@@ -7,7 +7,9 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 
 ## Start here in a new chat
 
-**Where we are.** The Transformer (encoder and decoder, depth 1 to 6, up to 58 steps) is an installable app, live and in use since 24 Dec. On the Mac Leon finds it good, but it needs polish. On the phone it failed: see "The phone". We are at step 2 in "Order of work". On 27 Dec all steps got draft A (names, sizes, In and Out) and the questions. Leon wanted to test only at the end, so next comes his verdict on the whole Mac version.
+**Where we are.** The Transformer (encoder and decoder, depth 1 to 6, up to 58 steps) is an installable app, live and in use since 24 Dec. On the Mac Leon finds it good. On the phone it failed: see "The phone". Steps 2 and 3 in "Order of work" are done: Leon said yes to the polished Mac version, and the shared part is separated from the Transformer (27 Dec). **Next is step 4, the skill.** Nothing of it is started. First say in a few short lines how you would build it, and start after his yes.
+
+**Read `docs/02-ideas.md` too.** It is the ideas book: how we showed something as a picture, why, what we hid, and what failed. Leon wants it to grow with every topic, so that nobody invents the wheel again.
 
 **How to work with Leon**
 
@@ -124,31 +126,41 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 
 ## Not decided yet
 
-- The content format, and how topics connect to each other.
-- The code inside `app/js` is still draft code. It gets cleaned when the shared part is separated from the Transformer.
+- How topics connect to each other.
+- How a second topic gets into the app. Two topics can't be loaded into the same page, because all scripts share one space and both would have a `place()` or a `scene()`. So each topic needs its own page, or the page loads only the topic you chose. Careful: `app/sw.js` answers every page with `index.html`. This is part of step 5.
 
 ## The app
 
 - `app/` is the app itself: plain files, no packages. `app/js/install.js` and `app/sw.js` keep it on the device and update it. `app/app.css` holds what makes it feel like an app.
 - `scripts/build.mjs` copies it to `dist/` and fills in the version and the list of files. GitHub runs it after every push (`.github/workflows/pages.yml`).
 - `drafts/` and `sources/` stay on the Mac and don't go to GitHub.
-- The scripts in `app/js` share one global space and load in the order of `app/index.html`. No build step while working: open `app/index.html`.
+- The scripts share one global space and load in the order of `app/index.html`. No build step while working: open `app/index.html`.
+- **`app/js/shared` works for every topic and never mentions the Transformer.** It is clean code. `app/js/transformer` is everything about the Transformer. Its code is still dense draft code: it works, and Leon said yes to the pictures, so it was only changed where the split needed it.
+- **A topic is a folder of plain scripts** that hands one object to `startLesson()`. What has to be in it stands at the top of `shared/lesson.js`, and what a step has stands at the top of `shared/tree.js`. The smallest example is `scripts/checks/topic/thermostat.js`.
 
-| Files in `app/js` | What they do |
+| Files in `app/js/shared` | What they do |
 | --- | --- |
-| `base.js` | Helpers, the two looks with their colours, drawing tools |
-| `data*.js` | The example sentence and its numbers |
-| `world.js` | Where everything stands, how high a part is when open, the cameras |
-| `tree.js`, `tree-decoder.js` | The tree of steps: name, text, formula, what the camera sees, what moves |
-| `about.js`, `formulas.js` | Goal, In, Out, letters and formulas with sizes |
-| `parts.js`, `attention.js`, `decoder.js`, `weights.js` | Draw the parts |
-| `making.js` | Query, key and value in all three attentions, with the weights that open in their place |
-| `labels.js` | Names, sizes, and In and Out in the column at the left. `SIGNS` says which rows of a step carry them |
-| `questions.js` | The questions and answers, and which step has which. Only text |
-| `answers.js`, `ask.js` | The drawings that answer a question, and how questions open and close |
-| `map.js` | Stepping back to see the whole |
-| `timeline.js`, `app.js` | The timeline, the note, the buttons, moving from step to step |
-| `install.js` | Saves the app on the device and updates it |
+| `page.js` | The page around the picture: buttons, timeline, note |
+| `maths.js`, `looks.js` | Small helpers, the two looks, the colours of a topic and how they mix |
+| `screen.js`, `blocks.js` | The camera, areas with their own coordinates, the 3 text sizes, how open a block is |
+| `draw.js`, `charts.js` | The drawing tools: vectors, lines, weights, signs. The simple charts for questions |
+| `tree.js` | What a step has, and the order of the steps |
+| `labels.js`, `formula.js`, `note.js` | Names, sizes, In and Out. Formulas with sizes. The note and its line |
+| `ask.js`, `timeline.js`, `whole.js` | The questions, the timeline, and stepping back to see the whole |
+| `player.js`, `controls.js`, `lesson.js` | Moving from step to step, buttons and keys, the start |
+| `testing.js`, `install.js` | For the checks. Saves the app on the device and updates it |
+
+| Files in `app/js/transformer` | What they do |
+| --- | --- |
+| `data*.js` | The example sentence, its colours and its numbers |
+| `world.js` | Where everything stands, and how high a part is when it is open |
+| `tree.js`, `tree-decoder.js` | The steps: name, text, formula, what the camera sees, what moves |
+| `about.js`, `formulas.js`, `signs.js` | Goal, In, Out, letters, formulas with sizes, and which rows carry In and Out |
+| `parts.js`, `attention.js`, `decoder.js`, `making.js` | Draw the parts. `making.js`: query, key and value, with the weights that open in their place |
+| `questions.js`, `answers.js` | The questions with their answers, and the drawings for them |
+| `scene.js`, `topic.js` | One whole picture, and what the topic hands over |
+
+The look of the page is in `app/style.css`. `app/transformer.css` has only the signs for Q, K and V and two special formulas.
 
 **Checks** are in `scripts/checks` (Python with Playwright and Pillow, run in Claude's workspace on a copy of the folder):
 
@@ -156,6 +168,10 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 - `walk.py` clicks through every step in four sizes. `use.py` uses the app like a person.
 - `jumps.py` finds jumps between steps. `letters.py` looks for letters that are in a formula but not on the picture. `names.py` checks the names in the timeline. `touch.py` finds every text that runs over something, in several window sizes. `ask.py` opens every question and makes pictures of all drawings.
 - `install.py` tests installing, offline use and updates.
+- `topic.py` runs a tiny topic (a thermostat, 3 steps in a loop) on the shared part alone. Run it after every change in `shared`.
+- `same.py OLD NEW` compares two copies of the project, picture by picture. Run it when a change should not be visible.
+
+`scripts/ideas.py` makes the pictures of the ideas book from the app.
 
 **Good to know**
 
@@ -166,13 +182,13 @@ We work in small steps: Claude shows a draft, Leon reacts, and this file keeps w
 ## Order of work
 
 1. The Transformer in the app. (done, 24 Dec)
-2. **Polish the Mac version** (now): the list below. First a draft of the new places for names and sizes on two steps, then everywhere. (draft A and the questions are in all steps since 27 Dec, now Leon tests it)
-3. Separate the shared part (timeline, notes, zoom, weights) from the Transformer. Today only about a fifth of the code is shared.
-4. Write the skill from that and from the rules in this file. The `recipes` folder has an example of how Leon's skills look: `skills/recipe-skill/SKILL.md`.
+2. Polish the Mac version. (done, 27 Dec)
+3. Separate the shared part from the Transformer. (done, 27 Dec: 21,707 moments compared before and after, all the same)
+4. Write the skill from that, from the rules in this file and from the ideas book. It reads the ideas before it draws, and adds new ones after a topic. The `recipes` folder has an example of how Leon's skills look: `skills/recipe-skill/SKILL.md`.
 5. Use it for "how LLMs are trained" in a fresh chat, because that is the real test of the skill. Then fix what was missing.
 6. The phone test, with a limit. See "The phone". Leon decided on 27 Dec: ignore the phone until the Mac version is finished, and then turn the finished content into a new layout.
 
-## To polish on the Mac
+## To polish on the Mac (done, 27 Dec)
 
 Leon said on 25 Dec, mostly about the phone: the picture looks grainy, the font looks a bit weird, names are too close to the edges or over them. "7 ids" and In/Out are placed weirdly on the Mac too. Claude's pictures of the Mac version show the same:
 
@@ -184,9 +200,9 @@ Leon said on 25 Dec, mostly about the phone: the picture looks grainy, the font 
 - Some blocks are very big and nearly empty (Tokenizer, Embedding). Sometimes the line from the note ends in an empty place.
 - **Chosen: draft A.** The rules are in "Names, sizes, In and Out".
 - **Done in all steps (27 Dec):** everything above, the level line from the note, the questions, and the soft change between two parts.
-- **For Leon to check on his Mac:** is it sharp and smooth, are the notes too long in his window, and do the drawings help?
+- **After Leon's test:** the In and Out signs stand in the middle of their row, and no text runs over a drawing any more, because the texts follow the size of the window.
 - Known: in a window lower than about 800 px, the longest notes scroll a little. In a narrow window (about 1100 px) the sign takes the place of a row's name.
-- Why it looks grainy: `size()` in `app/js/app.js` draws at 2 times the sharpness at most (`Math.min(2, devicePixelRatio)`). A phone needs almost 3 times, so the picture gets stretched. On a Mac with zoom above 100% the same can happen. Since 27 Dec it goes up to 3.
+- Why it looks grainy: `size()` drew at 2 times the sharpness at most (`Math.min(2, devicePixelRatio)`). A phone needs almost 3 times, so the picture gets stretched. On a Mac with zoom above 100% the same can happen. Since 27 Dec it goes up to 3.
 
 ## The phone
 
@@ -201,12 +217,13 @@ Leon said on 25 Dec, mostly about the phone: the picture looks grainy, the font 
 ## How a new topic goes
 
 1. Leon gives the chat about the topic, what he knows and what he will learn.
-2. Claude sends a short plan in words: the main picture, the steps and one example.
+2. Claude looks into the ideas book, and sends a short plan in words: the main picture, the steps, one example, and which ideas it takes from there.
 3. Claude draws only the overview and the hardest step. In the Transformer, the hardest part (from encoder to decoder) was found after the whole decoder was built. That was too late.
 4. After Leon's reaction, Claude builds the rest and checks it against the rules in this file before Leon sees it.
+5. Claude adds to the ideas book what was new, and what failed.
 
 - Parts that Leon hasn't learned yet can be pale dots on the timeline.
-- Not every rule fits every topic. Training is a loop where gradients go back, so "always from bottom to top" won't work there.
+- Not every rule fits every topic. Training is a loop where gradients go back, so "always from bottom to top" won't work there. The shared part can do a loop: the thermostat has three blocks in a ring. But when blocks stand side by side, the line from the note crosses the one at the right. Solve this in the first draft.
 
 ## Drafts
 

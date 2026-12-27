@@ -3,8 +3,8 @@ python3 walk.py SIZES DEPTHS, for example: walk.py abcd 123456 (a = laptop, b = 
 import sys
 from shot import start
 from playwright.sync_api import sync_playwright
-CHECK="""()=>{const n=now(),W=towerOf(n),r=document.querySelector('#note').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect(),note=document.querySelector('#note');
- const [px,py]=inside(W,()=>{const[a,b]=n.at(1);return[X(a),Y(b)]});
+CHECK="""()=>{const n=now(),W=TOPIC.areaOf(n),r=document.querySelector('#note').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect(),note=document.querySelector('#note');
+ const [px,py]=inArea(W,()=>{const[a,b]=n.at(1);return[X(a),Y(b)]});
  const q=document.querySelector('#rows').getBoundingClientRect(),on=[...document.querySelectorAll('#rows .on')],dots=[...document.querySelectorAll('#way .tl')].filter(x=>!x.classList.contains('open')&&x.firstElementChild.getBoundingClientRect().height>3&&getComputedStyle(x.firstElementChild).visibility!=='hidden').map(x=>{const b=x.querySelector('.dot').getBoundingClientRect();return b.top+b.height/2});
  const gaps=dots.slice(1).map((y,i)=>y-dots[i]);const bad=[];
  if(r.bottom>m.bottom+1||r.top<m.top-1)bad.push('note outside');if(box.wide&&note.scrollHeight-note.clientHeight>2)bad.push('note scrolls '+(note.scrollHeight-note.clientHeight));

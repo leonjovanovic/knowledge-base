@@ -6,8 +6,8 @@ from playwright.sync_api import sync_playwright
 out,look,W,H,th,cols,*only=sys.argv[1:]; W,H,cols=int(W),int(H),int(cols); ims=[]
 with sync_playwright() as p:
     b,pg=start(p,W,H,th); two=[]; long=[]; seen=set()
-    q=pg.evaluate("()=>[Object.keys(QUESTIONS).filter(id=>!BY[id]),Object.entries(QUESTIONS).filter(([,l])=>l.some(k=>!ASK[k])||l.filter(k=>!ASK[k].star).length>4||l.filter(k=>ASK[k].star).length>1).map(([k])=>k),Object.keys(ASK).filter(k=>!Object.values(QUESTIONS).flat().includes(k)),Object.values(ASK).filter(a=>a.show&&!DRAWINGS[a.show]).length]"); print("no such step, wrong list, never used, no drawing:",q)
-    for id,ks in pg.evaluate("()=>Object.entries(QUESTIONS)"):
+    q=pg.evaluate("()=>[Object.keys(TOPIC.questions).filter(id=>!BY[id]),Object.entries(TOPIC.questions).filter(([,l])=>l.some(k=>!TOPIC.answers[k])||l.filter(k=>!TOPIC.answers[k].star).length>4||l.filter(k=>TOPIC.answers[k].star).length>1).map(([k])=>k),Object.keys(TOPIC.answers).filter(k=>!Object.values(TOPIC.questions).flat().includes(k)),Object.values(TOPIC.answers).filter(a=>a.show&&!DRAWINGS[a.show]).length]"); print("no such step, wrong list, never used, no drawing:",q)
+    for id,ks in pg.evaluate("()=>Object.entries(TOPIC.questions)"):
         for d in range(6,0,-1):
             if id in pg.evaluate("d=>lessonTest.count('tf',d)",d): break
         pg.evaluate("a=>lessonTest.set(...a)",["tf",d,id,1,look])
@@ -15,7 +15,7 @@ with sync_playwright() as p:
         two+=[x for x in r[0]]
         if r[1]>2: long.append((id,r[1]))
         for i,k in enumerate(ks):
-            show=pg.evaluate("k=>ASK[k].show||''",k); new=k not in seen; seen.add(k)
+            show=pg.evaluate("k=>TOPIC.answers[k].show||''",k); new=k not in seen; seen.add(k)
             if (only and k not in only) or (not only and not new): continue
             pg.click(f'#qs .qr[data-q="{i}"]'); pg.wait_for_timeout(450 if show else 60)
             o=pg.evaluate("()=>[$('note').scrollHeight-$('note').clientHeight,$('note').offsetTop+$('note').offsetHeight-vh]")
