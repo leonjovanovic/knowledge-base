@@ -2,7 +2,7 @@
 
 What we learned about drawing knowledge, sorted by problem. It started with the Transformer and grows with every topic.
 
-- **Before you draw something new:** look for your problem in the table. If an idea is close, start from it and change it.
+- **Don't start here.** First you need the story: what it follows, and every stop from start to end (see the skill). When you then don't know how to draw something, look for your problem in the table. An idea is a single piece, and not a plan for a booklet.
 - **After a topic:** add what was new, and fix what turned out to be wrong. How to do that is at the end.
 - **The rules** that always hold are in `03-rules.md`. Here are the ideas, the reasons, and what failed before.
 - "Could also fit" is a guess that nobody has tried yet.
@@ -40,7 +40,7 @@ What we learned about drawing knowledge, sorted by problem. It started with the 
 | how fast something grows, results, or partners | [27. Small drawings for a question](#27-small-drawings-for-a-question) |
 | many things in groups, where one comes from another | [28. A map with strips and lines](#28-a-map-with-strips-and-lines) |
 
-After the ideas: [what each direction and sign means](#what-each-direction-and-sign-means), [what to hide](#what-to-hide), [pitfalls](#pitfalls), and [how to start a new topic](#how-to-start-a-new-topic).
+After the ideas: [what each direction and sign means](#what-each-direction-and-sign-means), [what to hide](#what-to-hide), [pitfalls](#pitfalls), and [questions that help while you draw](#questions-that-help-while-you-draw).
 
 ---
 
@@ -410,18 +410,13 @@ What we show depends on how deep you are. This is how much is on the screen at o
 | Small pictures as covers were "completely worthless" | They looked nice, but nobody could tell from them what a booklet is about | Names and sentences. A picture has to explain something |
 | Boxes with text in them | It is the easiest thing to draw | First understand how it works, then draw that |
 
-# How to start a new topic
+# Questions that help while you draw
 
-Answer these before you draw. The answers choose the layout.
-
-1. **What flows?** It gets the tile, or something new if it isn't a list of numbers.
-2. **What do we follow?** One example where something visible happens.
-3. **What has a colour?** The things whose influence you want to see. We used 8 colours, and that was enough.
-4. **What shape is it?** A stack (idea 1), two machines (4), a loop (7), or a tree (23). Most topics are one of these with another one inside.
-5. **What repeats?** Open it once (5).
-6. **What is learned or fixed, and what changes?** (10)
-7. **Which step is the hardest?** Draw this one first, after the overview.
-8. **What would a person get wrong?** Show the wrong way first (21), or put it into a question (26).
+1. **What do we follow?** One example where something visible happens.
+2. **What has a colour?** The things whose influence you want to see.
+3. **What repeats?** Open it once (idea 5).
+4. **What stays the same, and what changes?** (idea 10)
+5. **What would a person get wrong?** Show the wrong way first (21), or put it into a question (26).
 
 # How to add an idea
 

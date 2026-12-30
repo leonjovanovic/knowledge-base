@@ -1,18 +1,20 @@
-# Rules: how a topic looks and works
+# The Transformer booklet: how it looks and works
 
-These rules hold for every topic. Leon chose them or said yes to them on a picture. The reasons and the failed tries are in `02-ideas.md`.
+These rules are only for the Transformer booklet. Leon chose them or said yes to them on a picture. The reasons and the failed tries are in `02-ideas.md`.
 
-**When a rule doesn't fit a topic,** say so in the plan and suggest another one. Don't break it quietly, and don't bend the topic to fit it. Example: training is a loop where gradients go back, so "always from bottom to top" won't work there.
+**Other booklets don't follow them.** Every booklet starts fresh, and its design is made together with Leon (see `skills/knowledge-topic/SKILL.md`). Leon: "I don't want to reuse previous stuff if it will force us to show worse example."
 
 ## The story
 
 - **Main job: bring it back fast.** Leon opens a topic he already learned and gets the mental picture back in about 2 minutes.
+- **One story, from the start to the end.** It follows one thing the whole way, and every step is there because the step before left something unsolved. A step shows what comes in, with a real example, what is done to it, and what comes out, and the next step works with that. Leon: "The idea is for all of it to be somehow connected." What isn't connected belongs in another booklet.
+- **Real names stay.** They are what Leon wants to remember. Only the explanation is in plain English.
 - **Every booklet tells its own story.** It doesn't become a deeper level of another one: RoPE belongs into a booklet about newer models, and not into the Transformer. It can mention others ("GPT has only this tower").
 - **A topic is one tree of steps.** You choose a part and a depth. Depth 1 plays only the steps right below that part. Every extra depth replaces a step by the steps inside it, still in the same view.
 - The steps are always read from the tree, never written by hand for one depth.
-- It has to work for someone who knows nothing (low depth) and for Leon, who wants the full data flow (high depth).
 - **Every story follows the data from input to output.** This is true on every level: the whole, one part, one calculation.
-- **It goes as deep as Leon has learned.** No fixed bottom layer. Parts he hasn't learned yet can be pale dots on the timeline.
+- **Every part has depths.** Depth 1 is what goes in, what comes out and what is different. Then come the parts, then the inside of a part, and at the bottom the formula with real numbers, down to one single number.
+- **Show how most people do it.** One company or one paper is an example, not the story.
 - Complex things are welcome, as long as the data flow and the picture carry them. Don't oversimplify.
 - All levels need the same quality. Better a narrow path that is finished than a wide one with weak spots.
 - A part that works exactly like an earlier one is a single step, and its note says so.
@@ -26,7 +28,8 @@ These rules hold for every topic. Leon chose them or said yes to them on a pictu
 - A line is information moving. Its thickness is the share.
 - **Data has colour, learned weights are a grey grid** with a frame, a name and a size. The note uses the same grey grid as a sign. One level deeper the grid shows its numbers.
 - A × or + on the line of the data shows the operation. The weights stand next to it.
-- **Data moves from bottom to top.** Input is at the bottom, output is at the top, and every thing keeps its column. If it is used twice, its lines split, and you can follow both.
+- **Data has one direction in the whole booklet,** and it is the one that fits the topic. The way back looks different from the way there. If a thing is used twice, its lines split, and you can follow both.
+- **A picture shows how it works.** A chart or a table that only sorts things, or squares with a legend, is not a picture of a topic. Leon about one: "Insanely bad."
 - **When one thing is used for two jobs,** show the two ways one after the other, with the weights visible.
 - **Data stops inside a block,** never between two. Finished rows stay, but pale, so a block is never empty.
 - Things that mean the same have the same colour (a Serbian word has the colour of the English one).
@@ -76,8 +79,6 @@ These rules hold for every topic. Leon chose them or said yes to them on a pictu
 
 ## The timeline and the controls
 
-The shared code already does this. It matters when you change it.
-
 - **Replay** plays the same step again, and **speed** goes from 1× to 0.5× to 2×. They stand next to "Play all". The keys are R and S.
 - **A booklet goes on where you stopped,** also after you closed the app. "From the start" is on the home screen.
 
@@ -86,18 +87,6 @@ The shared code already does this. It matters when you change it.
 - Every level deeper has its own shade, closer to the colour of the slabs. The bands go from edge to edge, so no other colour shows between them.
 - "See the whole" steps back to the full picture, because a timeline shows order but not shape.
 - **Controls use the colours of the look:** green in Atlas, violet in Blocks, with white slabs on the colour of the look. One strong tone for "you are here" and the main button. The colour of a thing in the story (orange for "cat") is never used for controls.
-
-## The home screen
-
-- **No pictures of booklets.** Leon hated them: a small picture can't say what a booklet is about, but a name and one sentence can.
-- **Every booklet is there once.** When it belongs to two areas, it stands in one, and a line leads to the other.
-- An area is a heading, a folder is a strip under it. A click on the name of the area closes it. No arrow.
-- **A line means "comes from",** and it goes from left to right. A dotted line only shows while you look at a booklet: the two are close, but none comes first.
-- **Every connection has a sentence that says why.** "GPT is only the right tower, without the link to the left one" is worth more than a line.
-- **The farther away a booklet is from the one you look at, the paler it gets.**
-- Pointing shows a short note, a click keeps the full one. **Only a button opens a booklet,** never a click on the map.
-- The same part has the same name in every booklet. Then the dots next to it show the other booklets that have it.
-- The colours of the areas are for the home screen. In a lesson they mean nothing.
 
 ## Before Leon sees it
 
@@ -108,8 +97,9 @@ The shared code already does this. It matters when you change it.
 - Taste is where Claude is weak, and clear rules are where it is strong. So agree on a rule with Leon on one or two pictures, then use it everywhere. To choose a look, small samples are enough.
 - Check the facts against the paper, and not only against the chat. Say in the note when a number is made up.
 
-## Only in the Transformer
+## Its shape and its letters
 
+- **It is a building.** Slabs lie on top of each other, data moves from bottom to top, and every word keeps its column.
 - Letters: X = vectors that come in, T = table, P = positions, Q K V, S = scores, A = shares, Z = one head, C = all heads, H = detectors, E = result of the encoder.
 - 6 cells = 512 numbers, 4 cells = 64.
 - "it" is grey until it takes from "cat".
