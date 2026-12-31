@@ -1,7 +1,7 @@
 """Builds rlhf.html. It takes the engine and the look from sft.html, and adds the parts of RLHF.
 
 Run it from anywhere:  python3 booklets/llm-training/build/rlhf.py   (run sft.py first when pretraining.html changed)
-Never change rlhf.html by hand. Change this file, rlhf-ranking.js (Ranking) or rlhf-reward.js (Reward model).
+Never change rlhf.html by hand. Change this file, rlhf-overview.js (the pictures of the overview), rlhf-ranking.js (Ranking) or rlhf-reward.js (Reward model).
 RLHF has three parts on two lanes: Ranking and Reward model on the top lane, the chat model itself on the bottom lane, both go into PPO."""
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -15,6 +15,9 @@ def block(a,b): i=src.index(a);return src[i:src.index(b,i)]
 head=src[:src.index('</style></head>')].replace('How LLMs are trained: SFT','How LLMs are trained: RLHF').replace('#c3{border-color:#a2691a;border-width:1.6px}','')
 css='''
 /* ---- RLHF ---- */
+/* the pictures of the overview */
+.norm.nv{display:block!important;width:var(--w)!important;height:var(--h)!important;text-align:left}.va{position:absolute;box-sizing:border-box}.vm{transition:opacity .3s}.vt,.vs,.vf{left:0!important;right:0;text-align:center}.vt{font-size:17px;font-weight:700;line-height:22px}.vs{font-size:13.5px;line-height:18px;color:var(--soft)}.vf{bottom:12px;font-size:13.5px;line-height:18px;font-weight:700}
+.vq{border-radius:12px 12px 12px 4px;background:#e3effb;color:#1f4f80;font-size:13.5px;line-height:28px;text-align:center}.vo{border-radius:9px;background:#f8ebd2;border:1.6px solid #a2691a;color:#6e450c;font-weight:700;font-size:14px;line-height:25px;text-align:center}.vr{border-radius:8px;background:#e6f4ee;border:1.2px solid #9fd0bd;font-size:13px;line-height:24px;white-space:nowrap;padding-left:30px}.vk{left:4px;top:2.5px;width:20px;height:20px;border-radius:6px;background:#fff;border:1.2px solid #9fd0bd;text-align:center;line-height:17px;font-size:12px;font-weight:700}.vn{width:19px;height:19px;border-radius:50%;background:#1d2322;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:19px}
 #ttl a{color:#2f7fd0;text-decoration:none}#ttl a:hover{text-decoration:underline}
 .norm{width:100%!important;height:100%!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.norm b{font-size:20px}.norm span{font-size:15px;line-height:21px;color:var(--soft);padding:6px 18px 0}.norm em{font-style:normal;font-size:13px;margin-top:11px;border-radius:7px;padding:3px 11px;background:#f8ebd2;color:#6e450c;box-shadow:inset 0 0 0 1.4px #a2691a}
 .mt3{position:absolute;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:13px;background:var(--model);transition:opacity .6s}.mt3 b{font-size:17px}.mt3 i{font-style:normal;border-radius:99px;font-size:12.5px;padding:1px 10px;background:#2b8a72;color:#d8f1e7}.mt3 i:last-child{background:var(--tag);color:#04342C}
@@ -33,7 +36,7 @@ css='''
 '''
 body=block('</style></head>','<script>').replace('See all five','See all three')
 js=[line('const $=i=>document')]
-js.append(r"""const NM=['Ranking','Reward model','PPO'],SB=['Humans say which of the model’s answers is better.','It learns to give each answer a score.','The chat model writes new answers, the reward model scores them, and the chat model gets better.'],TG=['','a copy of the chat model',''];
+js.append(r"""const NM=['Ranking','Reward model','PPO'];
 const TLS={2:[['Goal','A good answer should get a high number, and a bad one a low number.'],['The model','We take a copy of the chat model, and change only its last layer.'],['First numbers','At the start its numbers mean nothing. Here the worse answer gets more.'],['Loss','The loss is big when a pair is in the wrong order.'],['Push','In each pair, the better answer is pushed up, and the worse one down.'],['All pairs','Pair after pair, the numbers come into the order of the human.']],
  1:[['Answers','The chat model writes four answers to one question.'],['Order','A human puts them in order, from best to worst.'],['Pairs','Each two of them make a pair: one answer is better than the other.'],['All questions','The same for 33,000 questions, and all pairs go out.']]};""")
 for p in ('const tline=a=>','const part=(a,t,inner)','const tShow=n=>','const A$=s=>','const pop=(e','const list=(t,s)'): js.append(line(p))
@@ -49,7 +52,7 @@ js.append(line('const thing=t=>',("${t=='lists'?exS():''}","${t=='pairs'?'<div c
 js.append(block('let inT=null','let seq=[];').replace('.ol,.bn','.ol,.bn,.kr'))
 js.append(r"""let seq=[];
 /* The overview has two lanes. Open, the parts stand in one row, and the open one is wide. */
-const OV=[{x:236,y:176,w:250,h:176},{x:532,y:176,w:250,h:176},{x:852,y:176,w:350,h:372}];
+const OV=[{x:224,y:150,w:268,h:274},{x:530,y:150,w:268,h:274},{x:850,y:150,w:366,h:404}];
 function place(){box=[];seq=[];const o=at-1,N=NM.length;if(!at){OV.forEach(b=>{box.push({...b});seq.push(b)})}
  else{const it=[];for(let i=0;i<N;i++)i==o?it.push('in',i,'out'):it.push(i);const W=v=>typeof v=='string'?132:v==o?650:82,G=(a,b)=>[a,b].every(v=>typeof v=='number'&&v!=o)?12:24;let T=0;it.forEach((v,i)=>T+=W(v)+(i?G(it[i-1],v):0));let x=(1440-T)/2;
   it.forEach((v,i)=>{if(i)x+=G(it[i-1],v);const b={x,y:v==o?134:258,w:W(v),h:v==o?596:84,v};if(typeof v=='number')box[v]=b;seq.push(b);x+=b.w})}
@@ -74,21 +77,21 @@ js.append('let rPick=-1;'+read(HERE/'rlhf-ranking.js').split('let rPick=-1;')[1]
 js.append(read(HERE/'rlhf-reward.js').split('/*--*/')[1])
 js.append(block('/* Two kinds of change. SET:','const DEEP={'))
 js.append('const DEEP={0:ranking,1:rewardM};\n'+line('Object.values(DEEP).forEach'))
-js.append(r"""const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:176px;width:140px;height:372px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
+js.append(read(HERE/'rlhf-overview.js').split('/*--*/')[0])
+js.append(r"""const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:150px;width:140px;height:404px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
 $('fix').innerHTML=NAV(2)+P('frame',200,92,1040,650)+P('t',224,102,0,0,'font-size:23px;font-weight:700;z-index:3','<a href="preference.html">Preference tuning</a> › RLHF','ttl')+
- mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','RLHF'],'out')+P('t',24,146,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,146,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
- `<div id="low">${P('',224,600,900,0,'font-size:17px;line-height:1.5','','note')}</div>`;
-$('cards').innerHTML=NM.map((n,i)=>`<div class="card" id="c${i}" tabindex="0" role="button" aria-label="Open ${n}" onclick="if(at!=${i+1})go(${i+1})"><div class="norm"><b>${n}</b><span>${SB[i]}</span>${TG[i]?`<em>${TG[i]}</em>`:''}</div><div class="mini"><span>${n.replace('Reward ','Reward<br>')}</span></div><div class="wide">${WIDE[i]}</div></div>`).join('');""")
+ mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','RLHF'],'out')+P('t',24,120,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,120,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
+ `<div id="low">${P('',224,580,330,0,'font-size:17px;line-height:1.5','','note')}${RTAB}</div>`;
+$('cards').innerHTML=NM.map((n,i)=>`<div class="card" id="c${i}" tabindex="0" role="button" aria-label="Open ${n}" onclick="if(at!=${i+1})go(${i+1})">${NRM[i]}<div class="mini"><span>${n.replace('Reward ','Reward<br>')}</span></div><div class="wide">${WIDE[i]}</div></div>`).join('');""")
 i=src.index('let at=-1,run=0');j=src.index('function lines(hot,x)');e=src[i:j]
 for a,b in (("$('nx').disabled=at>4&&","$('nx').disabled=at>=NM.length&&"),("${at} of 5","${at} of ${NM.length}"),("$('bk').disabled=at<1","$('bk').disabled=false")): assert e.count(a)==1,a;e=e.replace(a,b)
 js.append(e)
 js.append(r"""function lines(hot){const a=(d,c)=>`<path d="${d}" fill="none" stroke="${c||'#6f7875'}" stroke-width="${c?2.6:1.6}" marker-end="url(#${c?'b':'a'})"/>`,H=i=>hot==i?'#2f7fd0':0,T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" fill="#59635f">${t}</text>`;let L='';
- if(!at)L=a('M168 264H232',H(0))+a('M490 264H528',H(1))+a('M786 264H848',H(2))+a('M168 460H848',H(3))+a('M1206 362H1272',H(4))+T(508,448,'the chat model itself');
+ if(!at)L=a('M168 281H220',H(0))+a('M494 281H526',H(1))+a('M800 281H846',H(2))+a('M168 492H846',H(3))+a('M1218 352H1272',H(4))+T(508,480,'the chat model itself');
  else for(let i=0;i<seq.length-1;i++){const p=seq[i],q=seq[i+1];L+=a(`M${p.x+p.w+2} 300H${q.x-3}`,H(i))}
  $('lines').innerHTML=`<defs>${['a','b'].map(k=>`<marker id="${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${k=='a'?7:5}" markerHeight="${k=='a'?7:5}" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${k=='a'?'#6f7875':'#2f7fd0'}" stroke-width="1.6"/></marker>`).join('')}</defs>`+L}""")
 js.append(line('const lit=i=>'));js.append(line('const say=t=>'))
-js.append(r"""function still(){lit(-1);lines(-1);$('out').style.opacity=1;say('<b>Humans can’t judge every answer.</b> So a reward model learns from them which answers they like, and then it trains the chat model in their place.')}
-async function whole(ok){still();$('out').style.opacity=.15;await wait(700);if(!ok())return;for(const [l,c] of [[0,0],[1,1],[2,2],[3,2]]){lines(l);await wait(700);if(!ok())return;lit(c);await wait(1000);if(!ok())return}lit(-1);lines(4);await wait(600);if(!ok())return;$('out').style.opacity=1;await wait(700)}""")
+js.append(read(HERE/'rlhf-overview.js').split('/*--*/')[1])
 js.append(line('function fly(html'))
 js.append(line('async function go(n,fin)',('n>5','n>NM.length'),('const me=++run',"if(n==3){location.href='ppo.html';return}const me=++run")))
 js.append(block(" $('lines').style.opacity=1;if(calm.matches||fin)",'</script></body>').replace("if(e.key=='Escape')go(0)","if(e.key=='Escape')at?go(0):location.href='preference.html'").replace('\ngo(0);',"\ngo(+location.hash.slice(1)||0,!!location.hash);"))

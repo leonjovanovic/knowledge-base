@@ -109,6 +109,9 @@ svg{position:absolute;left:0;top:0;pointer-events:none}#note{transition:opacity 
 .otk{position:absolute;height:20px;line-height:18px;box-sizing:border-box;border:1px solid;border-radius:5px;text-align:center;font-size:12.5px;white-space:nowrap}.otk.u{background:#e3effb;border-color:#2f7fd0}.otk.a{background:#cdebdf;border-color:#1D9E75}.otk.sp1{background:#ece4f4;border-color:#a58bc4;color:#4f3570;font:9.5px/18px ui-monospace,Menlo,monospace}.ob{font-size:13px!important;padding:6px 11px!important;box-sizing:border-box}.ohu{width:80px;height:28px;border-radius:8px;background:#f8ebd2;box-shadow:inset 0 0 0 1.5px #a2691a;color:#6e450c;font-weight:700;text-align:center;line-height:28px;font-size:13.5px}.oma{width:24px;height:17px;border-radius:5px;background:#e9ebe9;color:#8b9591;text-align:center;line-height:17px;font-size:12.5px;font-weight:700}.oma.i1{background:#3f4a47;color:#fff}
 
 /* ---- RLHF ---- */
+/* the pictures of the overview */
+.norm.nv{display:block!important;width:var(--w)!important;height:var(--h)!important;text-align:left}.va{position:absolute;box-sizing:border-box}.vm{transition:opacity .3s}.vt,.vs,.vf{left:0!important;right:0;text-align:center}.vt{font-size:17px;font-weight:700;line-height:22px}.vs{font-size:13.5px;line-height:18px;color:var(--soft)}.vf{bottom:12px;font-size:13.5px;line-height:18px;font-weight:700}
+.vq{border-radius:12px 12px 12px 4px;background:#e3effb;color:#1f4f80;font-size:13.5px;line-height:28px;text-align:center}.vo{border-radius:9px;background:#f8ebd2;border:1.6px solid #a2691a;color:#6e450c;font-weight:700;font-size:14px;line-height:25px;text-align:center}.vr{border-radius:8px;background:#e6f4ee;border:1.2px solid #9fd0bd;font-size:13px;line-height:24px;white-space:nowrap;padding-left:30px}.vk{left:4px;top:2.5px;width:20px;height:20px;border-radius:6px;background:#fff;border:1.2px solid #9fd0bd;text-align:center;line-height:17px;font-size:12px;font-weight:700}.vn{width:19px;height:19px;border-radius:50%;background:#1d2322;color:#fff;font-size:11.5px;font-weight:700;text-align:center;line-height:19px}
 #ttl a{color:#2f7fd0;text-decoration:none}#ttl a:hover{text-decoration:underline}
 .norm{width:100%!important;height:100%!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.norm b{font-size:20px}.norm span{font-size:15px;line-height:21px;color:var(--soft);padding:6px 18px 0}.norm em{font-style:normal;font-size:13px;margin-top:11px;border-radius:7px;padding:3px 11px;background:#f8ebd2;color:#6e450c;box-shadow:inset 0 0 0 1.4px #a2691a}
 .mt3{position:absolute;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:13px;background:var(--model);transition:opacity .6s}.mt3 b{font-size:17px}.mt3 i{font-style:normal;border-radius:99px;font-size:12.5px;padding:1px 10px;background:#2b8a72;color:#d8f1e7}.mt3 i:last-child{background:var(--tag);color:#04342C}
@@ -132,7 +135,7 @@ svg{position:absolute;left:0;top:0;pointer-events:none}#note{transition:opacity 
 </div>
 <script>
 const $=i=>document.getElementById(i),P=(c,x,y,w,h,s,i='',id='')=>`<div class="p ${c}" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${s||''}">${i}</div>`,NAV=on=>['Pretraining','SFT','Preference tuning','Reasoning','Tools','Agents','Now'].map((n,i)=>{const u=['pretraining','sft','preference'][i];return P('chip'+(i==on?' on':'')+(u?' go':''),325+i*110+(i>2?30:0),50,i==2?130:100,28,'',u?`<a href="${u}.html">${n}</a>`:n)}).join(''); /* NAV: the chapter buttons at the top. Every page takes this line. A chapter that isn't built yet has no link. */
-const NM=['Ranking','Reward model','PPO'],SB=['Humans say which of the model’s answers is better.','It learns to give each answer a score.','The chat model writes new answers, the reward model scores them, and the chat model gets better.'],TG=['','a copy of the chat model',''];
+const NM=['Ranking','Reward model','PPO'];
 const TLS={2:[['Goal','A good answer should get a high number, and a bad one a low number.'],['The model','We take a copy of the chat model, and change only its last layer.'],['First numbers','At the start its numbers mean nothing. Here the worse answer gets more.'],['Loss','The loss is big when a pair is in the wrong order.'],['Push','In each pair, the better answer is pushed up, and the worse one down.'],['All pairs','Pair after pair, the numbers come into the order of the human.']],
  1:[['Answers','The chat model writes four answers to one question.'],['Order','A human puts them in order, from best to worst.'],['Pairs','Each two of them make a pair: one answer is better than the other.'],['All questions','The same for 33,000 questions, and all pairs go out.']]};
 const tline=a=>{const L=TLS[a],w=130,d=(602-w)/(L.length-1);return `<div class="p tl" style="left:22px;top:62px;width:602px;height:48px"><div class="tln" style="left:${w/2}px;width:${602-w}px"><u></u></div>${L.map((t,i)=>`<div class="n" tabindex="0" role="button" aria-label="Step ${i+1}: ${t[0]}" onclick="jump(${i+1})" style="left:${i*d}px;width:${w}px"><i>${i+1}</i>${t[0]}</div>`).join('')}</div><div class="p tsay" style="left:22px;top:112px;width:602px"></div>`};
@@ -209,7 +212,7 @@ const outShow=v=>{if(outT)outT.querySelectorAll('.qa,.mm,.cr,.ol,.bn,.kr').forEa
 
 let seq=[];
 /* The overview has two lanes. Open, the parts stand in one row, and the open one is wide. */
-const OV=[{x:236,y:176,w:250,h:176},{x:532,y:176,w:250,h:176},{x:852,y:176,w:350,h:372}];
+const OV=[{x:224,y:150,w:268,h:274},{x:530,y:150,w:268,h:274},{x:850,y:150,w:366,h:404}];
 function place(){box=[];seq=[];const o=at-1,N=NM.length;if(!at){OV.forEach(b=>{box.push({...b});seq.push(b)})}
  else{const it=[];for(let i=0;i<N;i++)i==o?it.push('in',i,'out'):it.push(i);const W=v=>typeof v=='string'?132:v==o?650:82,G=(a,b)=>[a,b].every(v=>typeof v=='number'&&v!=o)?12:24;let T=0;it.forEach((v,i)=>T+=W(v)+(i?G(it[i-1],v):0));let x=(1440-T)/2;
   it.forEach((v,i)=>{if(i)x+=G(it[i-1],v);const b={x,y:v==o?134:258,w:W(v),h:v==o?596:84,v};if(typeof v=='number')box[v]=b;seq.push(b);x+=b.w})}
@@ -281,11 +284,29 @@ let setting=0;function inst(fn){const v=$('view');setting++;v.classList.add('set
 
 const DEEP={0:ranking,1:rewardM};
 Object.values(DEEP).forEach(d=>{const raw=d.state;d.state=(n,i)=>inst(()=>raw.call(d,n,i))});
-const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:176px;width:140px;height:372px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
+/* ---- The overview of RLHF: a picture in each box (draft 46, A). Ranking and Reward model use the egg answers and the last numbers of their own pages.
+   PPO is too big for a small picture (his words), so its box only says what PPO does: more good answers, fewer bad ones. The bars are only a sketch, as in New answers. ---- */
+const VW=[268,268,366],VH=[274,274,404];
+const va=(x,y,w,h,c,t='',s='')=>`<div class="va ${c}" style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${s}">${t}</div>`;
+const vHead=(t,s,f)=>va(0,12,0,0,'vt',t)+va(0,35,0,0,'vs',s)+`<div class="va vf">${f}</div>`;
+const VT={B:'7 for soft, 10 for hard',D:'7 minutes.',C:'That depends.',A:'About 45 minutes.'},VC={B:'#1D9E75',D:'#7cc3a6',C:'#e8a48c',A:'#d8603a'};
+const vRank=()=>vHead('Ranking','Which answer is better?','humans put them in order')+va(14,64,240,28,'vq vm','How long do I cook an egg?')+WO.map((k,i)=>va(14,100+i*33,240,27,'vm',va(0,4,0,0,'vn',i+1)+va(27,0,213,27,'vr',`<div class="va vk">${k}</div>${VT[k]}`))).join('');
+const vRew=()=>vHead('Reward model','A number for each answer','trained with the rankings')+va(14,64,240,28,'vo vm','reward model')+va(151,100,0,126,'vm','','border-left:1.3px solid #c9d0cd')+
+ WO.map((k,i)=>{const v=WE[k],w=Math.abs(v)*31.5,y=104+i*33;return va(14,y-3,24,27,'vm','<div class="va vk">'+k+'</div>')+va(v>0?152:151-w,y,w,19,'vm vg','',`background:${VC[k]};border-radius:${v>0?'0 6px 6px 0':'6px 0 0 6px'};transform-origin:${v>0?'left':'right'}`)+va(v>0?159+w:110-w,y,36,0,'vm',(v>0?'+':'−')+Math.abs(v).toFixed(1),`font-size:13.5px;font-weight:700;line-height:20px;text-align:${v>0?'left':'right'}`)}).join('');
+const VB=[['good answers',35,62,'#0f7a58','#5fb594'],['bad answers',65,38,'#b34a28','#e38f74']];
+const vBars=(y,k,t)=>va(28,y,0,0,'vm vp'+k,t,'font-size:14px;color:var(--soft)')+VB.map(([n,a,b,c,f],i)=>{const p=k?b:a,z=y+26+i*28;return va(28,z-1,0,0,'vm vp'+k,n,`font-size:14.5px;line-height:20px;font-weight:700;color:${c}`)+va(138,z,200,18,'vm vp'+k,`<div class="va vb" data-f="${a*2}" style="left:0;top:0;height:18px;width:${p*2}px;border-radius:6px;background:${f}"></div>`,'border-radius:6px;background:#edf0ef')}).join('');
+const vPPO=()=>vHead('PPO','Training with the reward model','about 500 times, always with new answers')+va(28,72,310,0,'','The chat model writes new answers, the reward model scores them, and the chat model gets better.','font-size:15px;line-height:22px;text-align:center')+
+ vBars(160,0,'before PPO')+`<svg class="va vm vp1" style="left:0;top:246px" width="366" height="30"><path d="M238 2V22" fill="none" stroke="#6f7875" stroke-width="1.6" marker-end="url(#a)"/></svg>`+vBars(272,1,'after PPO');
+const NRM=[vRank,vRew,vPPO].map((f,i)=>`<div class="norm nv" style="--w:${VW[i]}px;--h:${VH[i]}px">${f()}</div>`);
+/* What is new, compared with SFT */
+const RCP=[['','SFT','RLHF'],['who writes the answers','humans','the model itself'],['what humans do','write one good answer','say which answer is better'],['what it learns','to answer','which answers people like'],['how much (InstructGPT)','13,000 chats','33,000 questions with rankings']];
+const RTAB=RCP.map((r,i)=>(i?`<div class="p" style="left:612px;top:${571+i*31}px;width:604px;border-top:1px solid #dfe3e1"></div>`:'')+r.map((t,k)=>P('t',[612,790,968][k],577+i*31,0,0,`white-space:nowrap;line-height:19px;font-size:${k?14.5:14}px;${k?'':'color:var(--soft);'}${!i||i==1&&k==2?'font-weight:700;':''}${i==1&&k==2?'color:#8a5813':''}`,t)).join('')).join('');
+
+const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:150px;width:140px;height:404px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
 $('fix').innerHTML=NAV(2)+P('frame',200,92,1040,650)+P('t',224,102,0,0,'font-size:23px;font-weight:700;z-index:3','<a href="preference.html">Preference tuning</a> › RLHF','ttl')+
- mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','RLHF'],'out')+P('t',24,146,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,146,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
- `<div id="low">${P('',224,600,900,0,'font-size:17px;line-height:1.5','','note')}</div>`;
-$('cards').innerHTML=NM.map((n,i)=>`<div class="card" id="c${i}" tabindex="0" role="button" aria-label="Open ${n}" onclick="if(at!=${i+1})go(${i+1})"><div class="norm"><b>${n}</b><span>${SB[i]}</span>${TG[i]?`<em>${TG[i]}</em>`:''}</div><div class="mini"><span>${n.replace('Reward ','Reward<br>')}</span></div><div class="wide">${WIDE[i]}</div></div>`).join('');
+ mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','RLHF'],'out')+P('t',24,120,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,120,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
+ `<div id="low">${P('',224,580,330,0,'font-size:17px;line-height:1.5','','note')}${RTAB}</div>`;
+$('cards').innerHTML=NM.map((n,i)=>`<div class="card" id="c${i}" tabindex="0" role="button" aria-label="Open ${n}" onclick="if(at!=${i+1})go(${i+1})">${NRM[i]}<div class="mini"><span>${n.replace('Reward ','Reward<br>')}</span></div><div class="wide">${WIDE[i]}</div></div>`).join('');
 let at=-1,run=0,box=[];const calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* One clock for the whole animation. rate 0 = paused. While nothing plays, a click by hand moves at normal speed. */
 const SPEEDS=[.5,.75,1,1.5,2,3];let speed=2,playing=false,paused=false,clock=0,last=performance.now(),waits=[];
@@ -302,13 +323,21 @@ const pause=()=>{if(!playing)return stepsNow()?forward():go(at);paused=!paused;c
 $('pp').onclick=pause;$('sk').onclick=toEnd;$('re').onclick=()=>again();$('slower').onclick=()=>pace(-1);$('faster').onclick=()=>pace(1);$('bk').onclick=()=>backward();$('nx').onclick=()=>forward();$('all').onclick=()=>go(0);
 
 function lines(hot){const a=(d,c)=>`<path d="${d}" fill="none" stroke="${c||'#6f7875'}" stroke-width="${c?2.6:1.6}" marker-end="url(#${c?'b':'a'})"/>`,H=i=>hot==i?'#2f7fd0':0,T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" fill="#59635f">${t}</text>`;let L='';
- if(!at)L=a('M168 264H232',H(0))+a('M490 264H528',H(1))+a('M786 264H848',H(2))+a('M168 460H848',H(3))+a('M1206 362H1272',H(4))+T(508,448,'the chat model itself');
+ if(!at)L=a('M168 281H220',H(0))+a('M494 281H526',H(1))+a('M800 281H846',H(2))+a('M168 492H846',H(3))+a('M1218 352H1272',H(4))+T(508,480,'the chat model itself');
  else for(let i=0;i<seq.length-1;i++){const p=seq[i],q=seq[i+1];L+=a(`M${p.x+p.w+2} 300H${q.x-3}`,H(i))}
  $('lines').innerHTML=`<defs>${['a','b'].map(k=>`<marker id="${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${k=='a'?7:5}" markerHeight="${k=='a'?7:5}" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${k=='a'?'#6f7875':'#2f7fd0'}" stroke-width="1.6"/></marker>`).join('')}</defs>`+L}
 const lit=i=>NM.forEach((n,j)=>$('c'+j).classList.toggle('lit',i==j));
 const say=t=>{const n=$('note');n.innerHTML=t};
-function still(){lit(-1);lines(-1);$('out').style.opacity=1;say('<b>Humans can’t judge every answer.</b> So a reward model learns from them which answers they like, and then it trains the chat model in their place.')}
-async function whole(ok){still();$('out').style.opacity=.15;await wait(700);if(!ok())return;for(const [l,c] of [[0,0],[1,1],[2,2],[3,2]]){lines(l);await wait(700);if(!ok())return;lit(c);await wait(1000);if(!ok())return}lit(-1);lines(4);await wait(600);if(!ok())return;$('out').style.opacity=1;await wait(700)}
+
+const vEl=(k,s='.vm')=>[...$('c'+k).querySelectorAll('.nv '+s)],vOn=e=>{e.style.opacity='';e.animate([{opacity:0,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:320})};
+function still(){lit(-1);lines(-1);[0,1,2].forEach(k=>vEl(k).forEach(e=>e.style.opacity=''));$('out').style.opacity=1;say('<b>Humans can’t judge every answer.</b> So a reward model learns from them which answers they like, and then it trains the chat model in their place.')}
+/* First the boxes are empty. Each one gets its picture when the flow comes to it. */
+async function whole(ok){still();inst(()=>{[0,1,2].forEach(k=>vEl(k).forEach(e=>e.style.opacity=0))});$('out').style.opacity=.15;const w=async ms=>{await wait(ms);return !ok()};
+ if(await w(700))return;lines(0);if(await w(600))return;lit(0);for(const e of vEl(0)){vOn(e);if(await w(e.matches('.vq')?800:420))return}if(await w(500))return;
+ lines(1);if(await w(600))return;lit(1);const R=vEl(1);vOn(R[0]);if(await w(600))return;vOn(R[1]);for(let i=0;i<4;i++){const [c,b,n]=R.slice(2+i*3);vOn(c);if(await w(180))return;b.style.opacity='';b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:420,easing:'ease-out'});if(await w(380))return;vOn(n);if(await w(200))return}if(await w(500))return;
+ lines(2);if(await w(600))return;lines(3);if(await w(700))return;lit(2);vEl(2,'.vp0').forEach(vOn);if(await w(1300))return;vEl(2,'.vp1').forEach(vOn);vEl(2,'.vp1 .vb').forEach(b=>b.animate([{width:b.dataset.f+'px'},{width:b.dataset.f+'px',offset:.3},{width:b.style.width}],{duration:1500,easing:'ease-in-out'}));if(await w(2100))return;
+ lit(-1);lines(4);if(await w(600))return;$('out').style.opacity=1;await wait(700)}
+
 function fly(html,a,b,ms=750){const e=document.createElement('div');e.className='fly';e.innerHTML=html;$('flies').append(e);return e.animate([{left:a[0]+'px',top:a[1]+'px',opacity:0},{left:a[0]+'px',top:a[1]+'px',opacity:1,offset:.12},{left:b[0]+'px',top:b[1]+'px',opacity:1,offset:.88},{left:b[0]+'px',top:b[1]+'px',opacity:0}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>e.remove(),()=>{})}
 async function go(n,fin){if(n<0||n>NM.length)return;if(n==3){location.href='ppo.html';return}const me=++run,first=at<0;at=n;playing=false;paused=false;moving().forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()});$('flies').innerHTML='';place();if(n){lines(-1,1);still();$('lines').style.opacity=0;if(DEEP[n-1]&&!calm.matches){DEEP[n-1].play(()=>false)}const D=DEEP[n-1];if(D){calm.matches?D.end():0}if(fin&&stepsNow())showStep(stepsNow().length);const me2=run;$('lines').style.opacity=0;await wait(700);if(me2!=run)return;$('lines').style.opacity=1;if(fin)return;if(D&&D.steps&&!calm.matches){toStep(1);return}if(D&&!calm.matches){starts();await D.play(()=>me==run);if(me==run)stops()}return}
  $('lines').style.opacity=1;if(calm.matches||fin){still();stops();return}starts();await whole(()=>me==run);if(me==run){still();stops()}}
