@@ -201,4 +201,4 @@ import base64
 LINK='<link rel="stylesheet" href="../../app/fonts/fonts.css">';assert head.count(LINK)==1
 FONT=base64.b64encode((HERE.parent.parent.parent/'app/fonts/nunito-latin.woff2').read_bytes()).decode()
 head=head.replace(LINK,'<style>@font-face{font-family:Nunito;font-weight:200 1000;src:url(data:font/woff2;base64,'+FONT+') format("woff2")}</style>')
-(HERE.parent/'sft.html').write_text(head+css+body+'<script>\n'+'\n'.join(js)+'\n</script></body></html>\n',encoding='utf-8')
+(HERE.parent/'sft.html').write_text(head+css+body+'<script>\n'+'\n'.join(js).replace('index.html#1','index.html#2')+'\n</script></body></html>\n',encoding='utf-8')

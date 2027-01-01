@@ -28,7 +28,7 @@ const BOOKLETS = {
     words: 'encoder decoder query key value softmax residual normalisation mask cross-attention dropout beam search one-hot BPE',
   },
   train: {
-    page: '../booklets/llm-training/pretraining.html',
+    page: '../booklets/llm-training/index.html',
     area: 'llm',
     folder: 'How it learns',
     name: 'How LLMs are trained',

@@ -26,7 +26,7 @@ const WAY=[['RLHF','used for InstructGPT, 2022','A second model, the reward mode
 const BX=[{x:236,y:160,w:966,h:178},{x:236,y:372,w:966,h:178}],SX=[366,566,766];
 const at0=(w,i)=>w[3].length==2&&i?2:i; /* DPO has nothing in the middle, so its second part stands under PPO */
 const step=0,waiting=true,stepsNow=()=>0,lastStep=()=>true;
-const forward=()=>go(1),backward=()=>location.href='sft.html',again=()=>go(0);
+const forward=()=>go(1),backward=()=>location.href='index.html#3',again=()=>go(0);
 const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:176px;width:140px;height:358px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
 $('fix').innerHTML=NAV(2)+P('frame',200,92,1040,650)+P('t',224,102,0,0,'font-size:23px;font-weight:700','Preference tuning','ttl')+
  mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','preferences'],'out')+P('t',24,146,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,146,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
@@ -41,6 +41,6 @@ const lit=(k,i)=>WAY.forEach((w,a)=>$('c'+a).querySelectorAll('.ps').forEach((e,
 function still(){lit(-1);lines();$('out').style.opacity=1}
 async function whole(ok){still();$('out').style.opacity=.15;await wait(900);if(!ok())return;for(const [k,w] of WAY.entries()){for(let i=0;i<w[3].length;i++){lines(k,i);await wait(600);if(!ok())return;lit(k,i);await wait(1000);if(!ok())return}lit(-1);lines(k,w[3].length);await wait(600);if(!ok())return;$('out').style.opacity=1;await wait(1000);if(!ok())return}}
 async function go(n){if(n<0||n>NM.length)return;if(n){location.href=URL[n-1];return}const me=++run;at=0;playing=false;paused=false;controls();if(calm.matches){still();stops();return}starts();await whole(()=>me==run);if(me==run){still();stops()}}""")
-t=block('const stage=$(','</script></body>').replace("if(e.key=='Escape')at?go(0):location.href='preference.html';",'')
+t=block('const stage=$(','</script></body>').replace("if(e.key=='Escape')at?go(0):location.href='preference.html'","if(e.key=='Escape')location.href='index.html#3'")
 i=t.index('\ngo(');t=t[:i]+'\ngo(0);\n';js.append(t)
 (HERE.parent/'preference.html').write_text(head+css+body+'<script>\n'+'\n'.join(js)+'\n</script></body></html>\n',encoding='utf-8')

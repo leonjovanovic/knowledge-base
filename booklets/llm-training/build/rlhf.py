@@ -71,7 +71,7 @@ const NOTES={2:[['Humans gave only an order','No human can read all the answers 
  ['Do it for many questions','InstructGPT did this for about 33,000 questions, with 4 to 9 answers each, so it had even more pairs. Today many labs show only two answers for each question, and that gives one pair. All pairs now go on to the reward model.']]};
 const HINT=()=>at==1&&step==3?'Click on a pair to see its two answers':at==2?wHint():'';""")
 js.append(line('let step=0,waiting'));js.append(line('const stepsNow=()=>'))
-js.append(block('function writeNotes()','const say2=(e,t)').replace('at<5)go','at<NM.length)go').replace('else if(at>0)go(at-1,1)}',"else if(at>0)go(at-1,1);else location.href='preference.html'}"))
+js.append(block('function writeNotes()','const say2=(e,t)').replace('at<5)go','at<NM.length)go').replace("location.href='index.html#2'}","location.href='preference.html'}"))
 js.append(line('const say2=(e,t)'))
 js.append('let rPick=-1;'+read(HERE/'rlhf-ranking.js').split('let rPick=-1;')[1])
 js.append(read(HERE/'rlhf-reward.js').split('/*--*/')[1])
@@ -84,7 +84,7 @@ $('fix').innerHTML=NAV(2)+P('frame',200,92,1040,650)+P('t',224,102,0,0,'font-siz
  `<div id="low">${P('',224,580,330,0,'font-size:17px;line-height:1.5','','note')}${RTAB}</div>`;
 $('cards').innerHTML=NM.map((n,i)=>`<div class="card" id="c${i}" tabindex="0" role="button" aria-label="Open ${n}" onclick="if(at!=${i+1})go(${i+1})">${NRM[i]}<div class="mini"><span>${n.replace('Reward ','Reward<br>')}</span></div><div class="wide">${WIDE[i]}</div></div>`).join('');""")
 i=src.index('let at=-1,run=0');j=src.index('function lines(hot,x)');e=src[i:j]
-for a,b in (("$('nx').disabled=at>4&&","$('nx').disabled=at>=NM.length&&"),("${at} of 5","${at} of ${NM.length}"),("$('bk').disabled=at<1","$('bk').disabled=false")): assert e.count(a)==1,a;e=e.replace(a,b)
+for a,b in (("$('nx').disabled=at>4&&","$('nx').disabled=at>=NM.length&&"),("${at} of 5","${at} of ${NM.length}")): assert e.count(a)==1,a;e=e.replace(a,b)
 js.append(e)
 js.append(r"""function lines(hot){const a=(d,c)=>`<path d="${d}" fill="none" stroke="${c||'#6f7875'}" stroke-width="${c?2.6:1.6}" marker-end="url(#${c?'b':'a'})"/>`,H=i=>hot==i?'#2f7fd0':0,T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" fill="#59635f">${t}</text>`;let L='';
  if(!at)L=a('M168 281H220',H(0))+a('M494 281H526',H(1))+a('M800 281H846',H(2))+a('M168 492H846',H(3))+a('M1218 352H1272',H(4))+T(508,480,'the chat model itself');
@@ -94,6 +94,6 @@ js.append(line('const lit=i=>'));js.append(line('const say=t=>'))
 js.append(read(HERE/'rlhf-overview.js').split('/*--*/')[1])
 js.append(line('function fly(html'))
 js.append(line('async function go(n,fin)',('n>5','n>NM.length'),('const me=++run',"if(n==3){location.href='ppo.html';return}const me=++run")))
-js.append(block(" $('lines').style.opacity=1;if(calm.matches||fin)",'</script></body>').replace("if(e.key=='Escape')go(0)","if(e.key=='Escape')at?go(0):location.href='preference.html'").replace('\ngo(0);',"\ngo(+location.hash.slice(1)||0,!!location.hash);"))
+js.append(block(" $('lines').style.opacity=1;if(calm.matches||fin)",'</script></body>').replace("at?go(0):location.href='index.html#2'","at?go(0):location.href='preference.html'").replace('\ngo(0);',"\ngo(+location.hash.slice(1)||0,!!location.hash);"))
 # PPO has its own page. #2 opens the reward model with its last step, for the way back.
 (HERE.parent/'rlhf.html').write_text(head+css+body+'<script>\n'+'\n'.join(js)+'\n</script></body></html>\n',encoding='utf-8')

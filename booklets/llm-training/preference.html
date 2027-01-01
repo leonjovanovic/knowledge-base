@@ -139,7 +139,7 @@ svg{position:absolute;left:0;top:0;pointer-events:none}#note{transition:opacity 
 <span id="hint">Click on a part to open it</span><button class="tx" id="nx">Next</button></div>
 </div>
 <script>
-const $=i=>document.getElementById(i),P=(c,x,y,w,h,s,i='',id='')=>`<div class="p ${c}" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${s||''}">${i}</div>`,NAV=on=>P('chip go',24,50,104,28,'','<a href="../../app/index.html">‹ Knowledge</a>')+['Pretraining','SFT','Preference tuning','Reasoning','Tools','Agents','Now'].map((n,i)=>{const u=['pretraining','sft','preference'][i];return P('chip'+(i==on?' on':'')+(u?' go':''),325+i*110+(i>2?30:0),50,i==2?130:100,28,'',u?`<a href="${u}.html">${n}</a>`:n)}).join(''); /* NAV: the chapter buttons at the top. Every page takes this line. A chapter that isn't built yet has no link. The first one goes to the home screen of the app. */
+const $=i=>document.getElementById(i),P=(c,x,y,w,h,s,i='',id='')=>`<div class="p ${c}" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${s||''}">${i}</div>`,NAV=on=>P('chip go',24,50,104,28,'','<a href="../../app/index.html">‹ Knowledge</a>')+P('chip go',138,50,112,28,'','<a href="index.html">All trainings</a>')+['Pretraining','SFT','Preference tuning','Reasoning','Tools','Agents','Now'].map((n,i)=>{const u=['pretraining','sft','preference'][i];return P('chip'+(i==on?' on':'')+(u?' go':''),325+i*110+(i>2?30:0),50,i==2?130:100,28,'',u?`<a href="${u}.html">${n}</a>`:n)}).join(''); /* NAV: the chapter buttons at the top. Every page takes this line. A chapter that isn't built yet has no link. The first one goes to the home screen of the app. */
 const NM=['RLHF','DPO'],URL=['rlhf.html','dpo.html'],NOTES={},HINT=()=>'';
 /* Each way: name, year, what it does, and its parts [name, what happens there, colour]. Decided: draft 29, A1. */
 const WAY=[['RLHF','used for InstructGPT, 2022','A second model, the reward model, learns what people like. Then it trains the chat model.',[['Ranking','people say:<br>B is better than A','g'],['Reward model','learns to give<br>answers a number','o'],['PPO','trains the chat model<br>with these numbers','m']]],
@@ -147,7 +147,7 @@ const WAY=[['RLHF','used for InstructGPT, 2022','A second model, the reward mode
 const BX=[{x:236,y:160,w:966,h:178},{x:236,y:372,w:966,h:178}],SX=[366,566,766];
 const at0=(w,i)=>w[3].length==2&&i?2:i; /* DPO has nothing in the middle, so its second part stands under PPO */
 const step=0,waiting=true,stepsNow=()=>0,lastStep=()=>true;
-const forward=()=>go(1),backward=()=>location.href='sft.html',again=()=>go(0);
+const forward=()=>go(1),backward=()=>location.href='index.html#3',again=()=>go(0);
 const mod3=(x,n,T,id)=>`<div class="mt3" id="${id}" style="left:${x}px;top:176px;width:140px;height:358px"><b>${n}</b>${T.map(t=>`<i>${t}</i>`).join('')}</div>`;
 $('fix').innerHTML=NAV(2)+P('frame',200,92,1040,650)+P('t',224,102,0,0,'font-size:23px;font-weight:700','Preference tuning','ttl')+
  mod3(24,'Chat model',['pretraining','SFT'],'inm')+mod3(1276,'Assistant',['pretraining','SFT','preferences'],'out')+P('t',24,146,140,0,'text-align:center;color:#2f7fd0;font-weight:700;font-size:16px','In')+P('t',1276,146,140,0,'text-align:center;color:#0f7a58;font-weight:700;font-size:16px','Out')+
@@ -180,7 +180,7 @@ async function go(n){if(n<0||n>NM.length)return;if(n){location.href=URL[n-1];ret
 const stage=$('stage'),fit=()=>stage.style.transform=`scale(${Math.min(innerWidth/1440,innerHeight/755)})`;addEventListener('resize',fit);fit();
 $('ctl').addEventListener('click',e=>{if(e.detail)document.activeElement.blur()});
 $('cards').addEventListener('click',e=>{if(e.detail&&e.target.closest('.tl'))document.activeElement.blur()});
-addEventListener('keydown',e=>{if(e.key=='ArrowRight')forward();if(e.key=='ArrowLeft')backward();if(e.key=='r')again();if(e.key==' '&&!(e.target.closest&&e.target.closest('button,.card:not(.open)'))){e.preventDefault();pause()}if(e.key=='e'||e.key=='End')toEnd();if(e.key=='+'||e.key=='=')pace(1);if(e.key=='-')pace(-1);if(e.key=='Enter'&&(e.target.classList.contains('card')||e.target.classList.contains('gc')||e.target.matches('.lc,.uc,.kp,.tl .n,.tc')))e.target.click()});
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')forward();if(e.key=='ArrowLeft')backward();if(e.key=='r')again();if(e.key==' '&&!(e.target.closest&&e.target.closest('button,.card:not(.open)'))){e.preventDefault();pause()}if(e.key=='e'||e.key=='End')toEnd();if(e.key=='+'||e.key=='=')pace(1);if(e.key=='-')pace(-1);if(e.key=='Escape')location.href='index.html#3';if(e.key=='Enter'&&(e.target.classList.contains('card')||e.target.classList.contains('gc')||e.target.matches('.lc,.uc,.kp,.tl .n,.tc')))e.target.click()});
 go(0);
 
 </script></body></html>
