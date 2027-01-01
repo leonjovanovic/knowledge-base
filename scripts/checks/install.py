@@ -4,7 +4,7 @@ import subprocess,threading,shutil,os,http.server,functools,time,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parents[2]; T=tempfile.mkdtemp(); R=T+'/repo'; W=T+'/www'
-for d in('app','scripts'): shutil.copytree(HERE/d,R+'/'+d)
+for d in('app','scripts','booklets'): shutil.copytree(HERE/d,R+'/'+d)
 U='http://localhost:8123/knowledge-base/'
 def build():
     print(subprocess.run(['node','scripts/build.mjs'],cwd=R,capture_output=True,text=True).stdout.strip())

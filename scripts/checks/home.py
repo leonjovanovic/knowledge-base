@@ -26,6 +26,7 @@ with sync_playwright() as p:
     # every booklet in the app has a page with this name, and every part is a step in it
     pg=new(REAL,1440,755); real=pg.evaluate("BOOKLETS"); check('no errors in the list',pg.evaluate("Object.values(BOOKLETS).every(b=>AREAS[b.area]?.folders.includes(b.folder)&&b.line)")); check('nothing opened yet',[pg.inner_text('#note .main'),pg.locator('.was').count()],['Open',0]); keep(pg)
     for id,x in real.items():
+        if x['page'].startswith('../'): check(f'{x["name"]}: every page is there',[p for p in {x['page'].rsplit('/',1)[1],*x['parts'].values()} if not (APP/x['page']).with_name(p).is_file()],[]); continue   # not moved into the app yet
         l=new((APP/x['page']).as_uri(),1440,755); check(f'{x["name"]}: id, title and parts',l.evaluate("parts=>[TREE.id,document.title,...parts.filter(s=>!BY[s])]",list(x['parts'].values())),[id,x['name']]); l.close()
     # into a booklet and back
     pg.click('#note .main'); pg.wait_for_timeout(600); check('opens',pg.evaluate("[TREE.id,now().id===show[0].id]"),['tf',True]); pg.evaluate("lessonTest.speed(20);jump(BY.pos)"); pg.wait_for_function("!lessonTest.where()[3]"); pg.click('#home'); pg.wait_for_timeout(500)

@@ -6,10 +6,10 @@
 
    A booklet has:
    its key = the id of the first step of its tree, for example tf. The lesson remembers under this id where you stopped,
-   page = its own page, area and folder = where it is, name, line = one sentence about it,
+   page = its own page (a booklet that isn't moved into the app yet is in ../booklets, and the build takes it along), area and folder = where it is, name, line = one sentence about it,
    from = the booklets that come before it, each with one full sentence that says why. Only the first one gets a line on the map,
    near = booklets that are close, but don't come before it. Also with a sentence,
-   parts = what is in it: { name: id of the step }. The same thing has the same name in every booklet, because that is how the note finds the others,
+   parts = what is in it: { name: id of the step }, or { name: page.html } when a part has its own page in the same folder. The same thing has the same name in every booklet, because that is how the note finds the others,
    words = more words that Find should know. */
 const AREAS = {
   llm: { name: 'LLMs', colour: 'var(--go)', folders: ['The model', 'How it learns', 'Running it'] },
@@ -26,5 +26,16 @@ const BOOKLETS = {
     near: [],
     parts: { Tokenizer: 'tok', Embedding: 'emb', Position: 'pos', Attention: 'att', 'Feed-forward': 'ffn', 'Choosing a word': 'pick' },
     words: 'encoder decoder query key value softmax residual normalisation mask cross-attention dropout beam search one-hot BPE',
+  },
+  train: {
+    page: '../booklets/llm-training/pretraining.html',
+    area: 'llm',
+    folder: 'How it learns',
+    name: 'How LLMs are trained',
+    line: 'From random weights to an assistant. Reasoning, tools and agents are still missing.',
+    from: [['tf', 'The model that is trained here is a transformer, but only with a decoder.']],
+    near: [],
+    parts: { Pretraining: 'pretraining.html', SFT: 'sft.html', 'Preference tuning': 'preference.html', RLHF: 'rlhf.html', PPO: 'ppo.html', DPO: 'dpo.html' },
+    words: 'training tokenization loss gradient update weights chat template mask ranking reward model critic advantage GAE KL clip policy preference InstructGPT',
   },
 };

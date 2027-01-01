@@ -15,7 +15,8 @@ function partRow(id, part) {
   const button = others.length
     ? `<button class="others" data-part="${part}" title="${names}" aria-label="Show ${part} in ${names}" aria-pressed="${words === part}">${dots}</button>`
     : '';
-  return `<div class="part"><a href="${page}#${parts[part]}">${part}</a>${button}</div>`;
+  const where = parts[part].endsWith('.html') ? page.replace(/[^/]*$/, parts[part]) : `${page}#${parts[part]}`;
+  return `<div class="part"><a href="${where}">${part}</a>${button}</div>`;
 }
 
 const linkRow = (link, id) => {
